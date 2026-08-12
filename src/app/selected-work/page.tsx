@@ -4,8 +4,8 @@ import { CaseStudyGrid, type CaseStudy } from '@/components/sections/CaseStudyGr
 import { italicHeadingStyle } from '@/lib/inline-heading'
 
 export const metadata = {
-  title: 'Concept Work — THE PIVOT',
-  description: 'A curated view of our best work across motion, branding, web, and AI.',
+  title: 'Selected Work — THE PIVOT',
+  description: 'Selected work across brand, digital product, web, motion, and AI.',
 }
 
 const CDN = 'https://res.cloudinary.com/dn21xgyhb'
@@ -141,7 +141,7 @@ export default function SelectedWork() {
             maxWidth: '900px',
             margin: '0 auto 1.5rem',
           }}>
-            We help brands create standout brands, websites, apps, and campaigns
+            Selected work across brands, digital products, and campaigns.
           </h1>
 
           <p style={{
@@ -155,7 +155,7 @@ export default function SelectedWork() {
             maxWidth: '1100px',
             margin: '0 auto 4rem',
           }}>
-            Self-initiated branding, web, and creative explorations created to demonstrate our thinking and capabilities.
+            A selection of brand, digital, and creative work showing how we think, build, and solve.
             <br />
             <em style={italicHeadingStyle}>from strategy and design to motion, AI, and everything in between</em>
           </p>

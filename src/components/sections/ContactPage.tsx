@@ -227,8 +227,8 @@ function Select({
   )
 }
 
-const DESIGN_NEEDS_OPTIONS = ['Ongoing design needs (monthly, quarterly etc.)', 'One-time project']
-const DESIGN_BUDGET_OPTIONS = ['Under $500/month', '$500 - $1,000/month', '$1,000 - $5,000/month', '$5,000 - $10,000/month', '$10,000+/month', 'Not sure yet']
+const DESIGN_NEEDS_OPTIONS = ['Brand or identity', 'Website or digital product', 'Campaign or content', 'AI or automation', 'Strategy or finance', 'Not sure yet']
+const DESIGN_BUDGET_OPTIONS = ['$1,000 - $5,000', '$5,000 - $10,000', '$10,000 - $25,000', '$25,000+', 'Not sure yet']
 
 // ─── ContactPage ──────────────────────────────────────────────────────────────
 
@@ -414,18 +414,18 @@ export function ContactPage() {
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                 <Select
-                  label="Design Needs"
+                  label="Project Focus"
                   name="designNeeds"
-                  placeholder="Tell us about your design needs"
+                  placeholder="What do you need help with?"
                   options={DESIGN_NEEDS_OPTIONS}
                   value={designNeeds}
                   onChange={setDesignNeeds}
                 />
 
                 <Select
-                  label="Design Budget"
+                  label="Estimated Project Range"
                   name="designBudget"
-                  placeholder="What is your expected design budget?"
+                  placeholder="What range should we plan around?"
                   options={DESIGN_BUDGET_OPTIONS}
                   value={designBudget}
                   onChange={setDesignBudget}

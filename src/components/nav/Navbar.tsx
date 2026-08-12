@@ -130,8 +130,8 @@ export function Navbar() {
           </div>
 
           {[
-            { label: 'Concept Work', href: '/selected-work' },
-            { label: 'Consultant', href: '/capabilities/consultant' },
+            { label: 'Selected Work', href: '/selected-work' },
+            { label: 'Consulting', href: '/capabilities/consultant' },
             { label: 'Perspectives', href: '/perspectives' },
             { label: "Let's Talk", href: '/contact' },
           ].map((item) => (
@@ -341,8 +341,8 @@ export function Navbar() {
 
             <div style={{ borderTop: '1px solid rgba(10,33,31,0.15)', paddingTop: 8, marginTop: 8 }}>
               {[
-                { label: 'Concept Work', href: '/selected-work' },
-                { label: 'Consultant', href: '/capabilities/consultant' },
+                { label: 'Selected Work', href: '/selected-work' },
+                { label: 'Consulting', href: '/capabilities/consultant' },
                 { label: 'Perspectives', href: '/perspectives' },
                 { label: "Let's Talk", href: '/contact' },
               ].map((item) => (

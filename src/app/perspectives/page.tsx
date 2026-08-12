@@ -6,7 +6,7 @@ import { OurValues } from '@/components/sections/OurValues'
 
 export const metadata = {
   title: 'Perspectives — THE PIVOT',
-  description: 'Thinking on creativity, strategy, AI, and what it takes to build a brand that lasts.',
+  description: 'Practical thinking on creativity, strategy, AI, and building brands that last.',
 }
 
 export default function Perspectives() {
@@ -20,14 +20,14 @@ export default function Perspectives() {
             imageAlt="The Pivot team working together"
             imageSide="left"
             label="About The Pivot"
-            heading="The creative force *behind brands built to last*"
+            heading="A creative team for *brands with somewhere to go*"
             fullHeight
           />
           <PerspectiveSplit
             image="/images/perspectives/intro.jpeg"
             imageAlt="The Pivot team on a shoot"
             imageSide="right"
-            heading="Not an agency, not a pile of freelancers *— a world-class creative team* ready to move whenever, and however, you need us."
+            heading="A senior creative team that brings *strategy, design, and execution* together."
             fullHeight
           />
         </PerspectiveScrollGroup>

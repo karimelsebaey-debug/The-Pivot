@@ -584,14 +584,18 @@ html { scrollbar-width: thin; scrollbar-color: #0A211F transparent; }
    FOOTER — social icon touch targets
 ───────────────────────────────────────── */
 .footer-social-icon {
-  width: 34px;
-  height: 34px;
+  width: clamp(58px, 4vw, 72px);
+  height: clamp(58px, 4vw, 72px);
   border-radius: 50%;
+}
+.footer-social-icon svg {
+  width: clamp(25px, 1.8vw, 31px) !important;
+  height: clamp(25px, 1.8vw, 31px) !important;
 }
 @media (max-width: 767px) {
   .footer-social-icon {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
 }
 
