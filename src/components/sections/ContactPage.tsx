@@ -16,6 +16,9 @@ function Field({
   onChange,
   error,
   multiline,
+  required,
+  hint,
+  autoComplete,
 }: {
   label: string
   name: string
@@ -25,11 +28,17 @@ function Field({
   onChange: (value: string) => void
   error?: string
   multiline?: boolean
+  required?: boolean
+  hint?: string
+  autoComplete?: string
 }) {
+  const errorId = `${name}-error`
+  const hintId = `${name}-hint`
+  const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ') || undefined
   const base: React.CSSProperties = {
     width: '100%',
     background: 'transparent',
-    border: `1px solid ${error ? '#c0392b' : 'rgba(10,33,31,0.25)'}`,
+    border: `1px solid ${error ? '#A32A1E' : 'rgba(10,33,31,0.45)'}`,
     borderRadius: 999,
     outline: 'none',
     fontFamily: 'var(--font-body)',
@@ -49,11 +58,13 @@ function Field({
           fontWeight: 700,
           letterSpacing: '0.14em',
           textTransform: 'uppercase',
-          color: 'rgba(10,33,31,0.75)',
+          color: 'var(--color-ink)',
         }}
       >
         {label}
+        {required ? <span aria-hidden="true" style={{ color: '#8A3B12' }}> *</span> : <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}> (optional)</span>}
       </label>
+      {hint && <span id={hintId} className="contact-hint">{hint}</span>}
 
       {multiline ? (
         <textarea
@@ -63,6 +74,10 @@ function Field({
           placeholder={placeholder}
           value={value}
           onChange={e => onChange(e.target.value)}
+          required={required}
+          aria-required={required || undefined}
+          aria-invalid={!!error || undefined}
+          aria-describedby={describedBy}
           style={{ ...base, borderRadius: 20, resize: 'none' as const, lineHeight: 1.6 }}
         />
       ) : (
@@ -73,12 +88,17 @@ function Field({
           placeholder={placeholder}
           value={value}
           onChange={e => onChange(e.target.value)}
+          required={required}
+          autoComplete={autoComplete}
+          aria-required={required || undefined}
+          aria-invalid={!!error || undefined}
+          aria-describedby={describedBy}
           style={base}
         />
       )}
 
       {error && (
-        <span role="alert" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: '#c0392b' }}>
+        <span id={errorId} className="contact-error">
           {error}
         </span>
       )}
@@ -95,6 +115,8 @@ function Select({
   options,
   value,
   onChange,
+  required,
+  error,
 }: {
   label: string
   name: string
@@ -102,7 +124,10 @@ function Select({
   options: string[]
   value: string
   onChange: (value: string) => void
+  required?: boolean
+  error?: string
 }) {
+  const errorId = `${name}-error`
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -132,10 +157,11 @@ function Select({
           fontWeight: 700,
           letterSpacing: '0.14em',
           textTransform: 'uppercase',
-          color: 'rgba(10,33,31,0.75)',
+          color: 'var(--color-ink)',
         }}
       >
         {label}
+        {required ? <span aria-hidden="true" style={{ color: '#8A3B12' }}> *</span> : <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}> (optional)</span>}
       </label>
       <div style={{ position: 'relative' }}>
         <button
@@ -143,7 +169,8 @@ function Select({
           id={name}
           aria-haspopup="listbox"
           aria-expanded={open}
-          aria-labelledby={`${name}-label`}
+          aria-labelledby={`${name}-label ${name}`}
+          aria-describedby={error ? errorId : undefined}
           onClick={() => setOpen(o => !o)}
           style={{
             width: '100%',
@@ -152,12 +179,12 @@ function Select({
             justifyContent: 'space-between',
             gap: 12,
             background: 'transparent',
-            border: `1px solid ${open ? 'var(--color-ink)' : 'rgba(10,33,31,0.25)'}`,
+            border: `1px solid ${error ? '#A32A1E' : open ? 'var(--color-ink)' : 'rgba(10,33,31,0.45)'}`,
             borderRadius: 999,
             outline: 'none',
             fontFamily: 'var(--font-body)',
             fontSize: '0.95rem',
-            color: value ? 'var(--color-ink)' : 'rgba(10,33,31,0.4)',
+            color: value ? 'var(--color-ink)' : '#4F625D',
             padding: '0.9rem 1.25rem',
             cursor: 'pointer',
             textAlign: 'left',
@@ -223,12 +250,14 @@ function Select({
           </div>
         )}
       </div>
+      {error && <span id={errorId} className="contact-error">{error}</span>}
     </div>
   )
 }
 
 const DESIGN_NEEDS_OPTIONS = ['Brand or identity', 'Website or digital product', 'Campaign or content', 'AI or automation', 'Strategy or finance', 'Not sure yet']
-const DESIGN_BUDGET_OPTIONS = ['$1,000 - $5,000', '$5,000 - $10,000', '$10,000 - $25,000', '$25,000+', 'Not sure yet']
+const BUDGET_GUIDANCE = 'I\u2019d like guidance on budget'
+const DESIGN_BUDGET_OPTIONS = ['$1,000 - $5,000', '$5,000 - $10,000', '$10,000 - $25,000', '$25,000+', BUDGET_GUIDANCE]
 
 // ─── ContactPage ──────────────────────────────────────────────────────────────
 
@@ -245,45 +274,58 @@ export function ContactPage() {
   const [message, setMessage] = useState('')
   const [designNeeds,  setDesignNeeds]  = useState('')
   const [designBudget, setDesignBudget] = useState('')
-  const [errors,  setErrors]  = useState<{ name?: string; email?: string }>({})
+  const [errors,  setErrors]  = useState<{ name?: string; email?: string; designNeeds?: string; message?: string }>({})
 
   const [submitted, setSubmitted] = useState(false)
   const [sending,   setSending]   = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
+  const stepHeadingRef = useRef<HTMLParagraphElement>(null)
+  const firstStep = useRef(true)
 
   useGSAP(() => {
     if (!cardRef.current) return
-    gsap.from(cardRef.current, { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out' })
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(cardRef.current, { opacity: 0, y: 24, duration: 0.9, ease: 'power3.out' })
+    })
+    return () => mm.revert()
   }, { scope: sectionRef })
 
-  function goToStepTwo() {
-    const nextErrors: { name?: string; email?: string } = {}
-    if (!name.trim()) nextErrors.name = 'Full name is required.'
-    if (!email.trim()) nextErrors.email = 'Email is required.'
-    else if (!EMAIL_RE.test(email.trim())) nextErrors.email = 'Enter a valid email.'
+  // Move focus to the step label when the step changes (not on first load).
+  useEffect(() => {
+    if (firstStep.current) { firstStep.current = false; return }
+    stepHeadingRef.current?.focus()
+  }, [step])
+
+  function focusField(id: string) {
+    requestAnimationFrame(() => document.getElementById(id)?.focus())
+  }
+
+  function goToStepTwo(e?: React.FormEvent) {
+    e?.preventDefault()
+    const nextErrors: typeof errors = {}
+    if (!name.trim()) nextErrors.name = 'Enter your full name.'
+    if (!email.trim()) nextErrors.email = 'Enter your email address.'
+    else if (!EMAIL_RE.test(email.trim())) nextErrors.email = 'Enter a valid email, like you@company.com.'
 
     setErrors(nextErrors)
-    if (Object.keys(nextErrors).length === 0) setStep(2)
+    if (nextErrors.name) return focusField('name')
+    if (nextErrors.email) return focusField('email')
+    setStep(2)
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setFormError(null)
 
-    if (!designNeeds) {
-      setFormError('Let us know your design needs.')
-      return
-    }
-    if (!designBudget) {
-      setFormError('Let us know your expected budget.')
-      return
-    }
-    if (!message.trim()) {
-      setFormError('Tell us a bit about your project.')
-      return
-    }
+    const nextErrors: typeof errors = {}
+    if (!designNeeds) nextErrors.designNeeds = 'Choose what you need help with.'
+    if (!message.trim()) nextErrors.message = 'Tell us a little about the project.'
+    setErrors(nextErrors)
+    if (nextErrors.designNeeds) return focusField('designNeeds')
+    if (nextErrors.message) return focusField('message')
 
-    const fullMessage = `Design needs: ${designNeeds}\nDesign budget: ${designBudget}\n\n${message.trim()}`
+    const fullMessage = `Design needs: ${designNeeds}\nDesign budget: ${designBudget || 'Not specified'}\n\n${message.trim()}`
 
     setSending(true)
     try {
@@ -393,39 +435,53 @@ export function ContactPage() {
               <em style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>Let&apos;s build</em> something real.
             </h1>
 
+            <p className="contact-intro">
+              Share a few details about your project. We&rsquo;ll review the scope and come back with a tailored quote.
+            </p>
+
+            <div className="contact-steps" aria-hidden="true">
+              <span data-active={step >= 1} />
+              <span data-active={step >= 2} />
+            </div>
+            <p ref={stepHeadingRef} tabIndex={-1} className="contact-step-label" aria-live="polite">
+              Step {step} of 2 <span style={{ color: '#4F625D' }}>· {step === 1 ? 'About you' : 'About the project'}</span>
+            </p>
+            <p className="contact-required-note"><span aria-hidden="true" style={{ color: '#8A3B12' }}>*</span> Required</p>
+
             {step === 1 ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <form onSubmit={goToStepTwo} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                 <div className="contact-step-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-                  <Field label="Full Name" name="name" placeholder="Your name" value={name} onChange={v => { setName(v); if (errors.name) setErrors(e => ({ ...e, name: undefined })) }} error={errors.name} />
-                  <Field label="Email" name="email" type="email" placeholder="you@company.com" value={email} onChange={v => { setEmail(v); if (errors.email) setErrors(e => ({ ...e, email: undefined })) }} error={errors.email} />
+                  <Field label="Full Name" name="name" required autoComplete="name" placeholder="Your name" value={name} onChange={v => { setName(v); if (errors.name) setErrors(e => ({ ...e, name: undefined })) }} error={errors.name} />
+                  <Field label="Email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" value={email} onChange={v => { setEmail(v); if (errors.email) setErrors(e => ({ ...e, email: undefined })) }} error={errors.email} />
                 </div>
-                <Field label="Company / Brand" name="company" placeholder="Optional" value={company} onChange={setCompany} />
+                <Field label="Company / Brand" name="company" autoComplete="organization" placeholder="Your company or brand" value={company} onChange={setCompany} />
 
                 <button
-                  type="button"
-                  onClick={goToStepTwo}
+                  type="submit"
                   className="cta-pill"
                   style={{ marginTop: 8, alignSelf: 'flex-end', border: 'none' }}
                 >
                   <span className="cta-pill-text">Continue →</span>
                   <span className="cta-pill-text-hover" aria-hidden="true">Continue →</span>
                 </button>
-              </div>
+              </form>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
                 <Select
                   label="Project Focus"
                   name="designNeeds"
+                  required
                   placeholder="What do you need help with?"
                   options={DESIGN_NEEDS_OPTIONS}
                   value={designNeeds}
-                  onChange={setDesignNeeds}
+                  onChange={v => { setDesignNeeds(v); if (errors.designNeeds) setErrors(e => ({ ...e, designNeeds: undefined })) }}
+                  error={errors.designNeeds}
                 />
 
                 <Select
-                  label="Estimated Project Range"
+                  label="Estimated Budget"
                   name="designBudget"
-                  placeholder="What range should we plan around?"
+                  placeholder="Choose a range, or ask for guidance"
                   options={DESIGN_BUDGET_OPTIONS}
                   value={designBudget}
                   onChange={setDesignBudget}
@@ -435,13 +491,16 @@ export function ContactPage() {
                   label="Tell us about your project"
                   name="message"
                   multiline
+                  required
+                  hint="What you need, any deadline, and links or references. The more we know, the more accurate the quote."
                   placeholder="What are you building? What do you need?"
                   value={message}
-                  onChange={setMessage}
+                  onChange={v => { setMessage(v); if (errors.message) setErrors(e => ({ ...e, message: undefined })) }}
+                  error={errors.message}
                 />
 
                 {formError && (
-                  <p role="alert" style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: '#c0392b', margin: 0 }}>
+                  <p role="alert" className="contact-error" style={{ margin: 0 }}>
                     {formError}
                   </p>
                 )}
@@ -450,11 +509,11 @@ export function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    aria-label="Back"
+                    aria-label="Back to step 1"
                     style={{
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      width: 40, height: 40, borderRadius: '50%',
-                      border: '1px solid rgba(10,33,31,0.2)', background: 'transparent',
+                      width: 44, height: 44, borderRadius: '50%',
+                      border: '1px solid rgba(10,33,31,0.45)', background: 'transparent',
                       cursor: 'pointer', color: 'var(--color-ink)',
                     }}
                   >
@@ -473,8 +532,8 @@ export function ContactPage() {
                       opacity: sending ? 0.6 : 1,
                     }}
                   >
-                    <span className="cta-pill-text">{sending ? 'Sending…' : 'Send Message'}</span>
-                    <span className="cta-pill-text-hover" aria-hidden="true">{sending ? 'Sending…' : 'Send Message'}</span>
+                    <span className="cta-pill-text">{sending ? 'Sending…' : 'Request a Quote'}</span>
+                    <span className="cta-pill-text-hover" aria-hidden="true">{sending ? 'Sending…' : 'Request a Quote'}</span>
                   </button>
                 </div>
               </form>
@@ -486,7 +545,46 @@ export function ContactPage() {
       <style>{`
         .contact-card input::placeholder,
         .contact-card textarea::placeholder {
-          color: rgba(10,33,31,0.3);
+          color: #4F625D;
+          opacity: 1;
+        }
+        .contact-intro {
+          font-family: var(--font-body);
+          font-size: 0.98rem;
+          line-height: 1.55;
+          color: var(--color-ink-soft);
+          text-align: center;
+          max-width: 46ch;
+          margin: -12px auto 24px;
+        }
+        .contact-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+        .contact-steps span { height: 3px; border-radius: 3px; background: rgba(10,33,31,0.15); }
+        .contact-steps span[data-active="true"] { background: var(--color-ink); }
+        .contact-step-label {
+          font-family: var(--font-mono, monospace);
+          font-size: 0.78rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--color-ink);
+          outline: none;
+        }
+        .contact-required-note {
+          font-family: var(--font-body);
+          font-size: 0.8rem;
+          color: var(--color-ink-soft);
+          margin: 4px 0 20px;
+        }
+        .contact-hint {
+          font-family: var(--font-body);
+          font-size: 0.82rem;
+          line-height: 1.45;
+          color: var(--color-ink-soft);
+        }
+        .contact-error {
+          font-family: var(--font-body);
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: #A32A1E;
         }
         .contact-card input:-webkit-autofill,
         .contact-card input:-webkit-autofill:hover,

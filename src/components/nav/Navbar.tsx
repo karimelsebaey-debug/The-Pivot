@@ -39,6 +39,13 @@ export function Navbar() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
   function openDropdown() {
     if (closeTimer.current) clearTimeout(closeTimer.current)
     setDropdownOpen(true)
@@ -100,11 +107,15 @@ export function Navbar() {
             className="relative"
             onMouseEnter={openDropdown}
             onMouseLeave={closeDropdown}
+            onKeyDown={(e) => { if (e.key === 'Escape') setDropdownOpen(false) }}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDropdownOpen(false) }}
           >
             <button
+              type="button"
               className="flex items-center gap-1 text-sm link-underline link-dot"
               style={{ transition: `color var(--t-fast) var(--ease)`, fontWeight: 700 }}
               aria-expanded={dropdownOpen}
+              onClick={() => setDropdownOpen((o) => !o)}
             >
               Capabilities
               <svg
@@ -133,7 +144,6 @@ export function Navbar() {
             { label: 'Selected Work', href: '/selected-work' },
             { label: 'Consulting', href: '/capabilities/consultant' },
             { label: 'Perspectives', href: '/perspectives' },
-            { label: "Let's Talk", href: '/contact' },
           ].map((item) => (
             <Link
               key={item.label}
@@ -149,8 +159,8 @@ export function Navbar() {
         {/* CTA */}
         <div className="hidden md:block">
           <Link href="/contact" className="btn-gold">
-            <span className="btn-gold-text">Start a Project</span>
-            <span className="btn-gold-hover" aria-hidden="true">Start a Project</span>
+            <span className="btn-gold-text">Contact Us</span>
+            <span className="btn-gold-hover" aria-hidden="true">Contact Us</span>
           </Link>
         </div>
 
@@ -158,7 +168,8 @@ export function Navbar() {
         <button
           className="flex md:hidden flex-col gap-1.5 w-6 h-6 justify-center"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
           style={{ transition: `all var(--t-med) var(--ease)` }}
         >
           <span
@@ -344,8 +355,7 @@ export function Navbar() {
                 { label: 'Selected Work', href: '/selected-work' },
                 { label: 'Consulting', href: '/capabilities/consultant' },
                 { label: 'Perspectives', href: '/perspectives' },
-                { label: "Let's Talk", href: '/contact' },
-              ].map((item) => (
+                  ].map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
@@ -373,8 +383,8 @@ export function Navbar() {
                 className="btn-gold"
                 style={{ display: 'block', textAlign: 'center' }}
               >
-                <span className="btn-gold-text">Start a Project</span>
-                <span className="btn-gold-hover" aria-hidden="true">Start a Project</span>
+                <span className="btn-gold-text">Contact Us</span>
+                <span className="btn-gold-hover" aria-hidden="true">Contact Us</span>
               </Link>
             </div>
           </div>

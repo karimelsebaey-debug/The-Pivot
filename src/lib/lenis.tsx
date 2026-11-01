@@ -29,9 +29,8 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     gsap.ticker.add(rafCb)
     gsap.ticker.lagSmoothing(0)
 
-    /* Children (HeroCanvas, VerticalLoopHero) run useGSAP before this parent
-       effect fires. Without refresh(), pin spacer sits at wrong offset and
-       the hero pin never releases, blocking sections below. */
+    /* Children run useGSAP before this parent effect fires; refresh so
+       ScrollTrigger measures positions with Lenis in place. */
     ScrollTrigger.refresh()
 
     // Debounced resize — avoids forced reflow on every pixel of resize

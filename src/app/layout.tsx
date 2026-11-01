@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.thepivot.online'),
   title: 'THE PIVOT — The Turning Point For Your Creative Ambition',
   description:
-    'A full-service creative platform. We deliver impact, not files.',
+    'Brand systems, websites, apps, films and UGC for founders and modern brand teams.',
   alternates: {
     canonical: '/',
   },

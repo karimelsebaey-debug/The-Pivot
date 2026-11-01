@@ -4,7 +4,7 @@ import { Footer } from '@/components/sections/Footer'
 
 export const metadata = {
   title: 'Contact — THE PIVOT',
-  description: 'Start a project, book a demo, or get in touch with The Pivot.',
+  description: 'Tell us about your project. We review the scope and come back with a tailored quote.',
 }
 
 export default function Contact() {
@@ -12,7 +12,7 @@ export default function Contact() {
     <>
       <Navbar />
       <main style={{ minHeight: '100dvh' }} />
-      <Footer />
+      <Footer showCta={false} />
       <ContactPage />
     </>
   )
