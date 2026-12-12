@@ -175,3 +175,14 @@ Can the idea be said in one sentence? Is mobile composed, or just smaller?
 - Zero horizontal overflow at 320, 360, 390, 430, 768, 1024, 1280, 1440, 1920.
 - Screenshots at 1440 and 390 reviewed before every hand-off; anything not
   tested is reported as untested, not passed.
+
+## 12. Rules adopted from Kimo's skills (taste-skill, impeccable, redesign, high-end-visual-design), 2026-12-13
+
+- Hero holds at most 4 text elements: headline, a subtext of 20 words or fewer, and the CTAs. No price teaser or slogan strip inside the hero.
+- Section headers are stacked (headline, then the lede below it). No split header with a small paragraph floating on the right.
+- No uppercase eyebrow above each work scene. The scene's type is a plain sentence-case line under its name. Uppercase labels stay only on video tile captions.
+- Headlines use `text-wrap: balance` and paragraphs use `pretty`, so no single orphaned word.
+- In side-by-side price cards, titles, prices, lists and buttons line up across all cards (subgrid on desktop). Buttons are pinned to the bottom.
+- There is a skip link, a favicon, og tags, and an active state on the nav link for the section in view.
+- No em dash or en dash anywhere visible. No pure #000/#fff. Pressed state is scale(.98).
+- Deliberately kept, against the skills: the brand fonts Inter Tight and Instrument Serif (approved by Kimo), and alternating pine and paper sections (from the Superside reference).
