@@ -1,0 +1,160 @@
+# DESIGN.md — The Pivot
+
+Source of truth for how thepivot.online looks, moves and reads. Derived from
+"The Pivot Digital Design Engineering System 2027" (Dec 2026) and Kimo's
+feedback on earlier versions. Any agent or designer touching the site reads
+this first. When this file and a component disagree, fix the component.
+
+## 1. The idea in one sentence
+
+**Say plainly what we make, then let the work run full size.**
+
+The old homepage was a scroll trick (dawn to night, a line per scene) with no
+hook and no "who we are". The new one opens with a plain statement beside
+slow vertical columns of real work, then lets each piece fill the screen.
+
+- Direction: Cinematic Editorial (main) + Swiss grid (support).
+- Reference for commercial structure only, never for look: Superside.
+- The memorable thing is the hero loop and the full-bleed work scenes.
+  Everything around them stays quiet.
+
+## 2. Content rules (hard)
+
+1. **No woman without hijab, anywhere.** Images, videos, posters, thumbnails,
+   hover previews. Such assets are removed entirely, not edited or cropped.
+   Check every frame of a video, not only its poster.
+2. **Never invent** testimonials, clients, logos, numbers, awards or prices.
+   Missing content gets a visible placeholder (see 8.4) until Kimo supplies it.
+3. Concept projects are labelled "Concept project". Real client work replaces
+   them and always comes first.
+4. Comments on motion pieces sit next to the piece they are about, quoted
+   exactly, with name/handle and where they were posted.
+5. Site copy is English. Arabic version follows section 6 when it ships.
+
+## 3. Colour
+
+| Token | Hex | Use |
+|---|---|---|
+| `--pine` | `#0A211F` | Dominant ground (hero, work, process, contact, footer) |
+| `--pine-2` | `#102C29` | Raised band on pine (motion + comments scene, viewer) |
+| `--paper` | `#F2F4E7` | Light ground (services, testimonials, pricing); text on pine |
+| `--gold` | `#EAB840` | Primary buttons, focus ring, placeholder tags, small marks on pine |
+| `--beige` | `#A8885A` | Secondary label text **on pine only** |
+| `--beige-ink` | `#7A6038` | The beige role on paper |
+| `--mist` | `#B9C2B8` | Secondary body text on pine |
+| `--soft` | `#3B504B` | Secondary body text on paper |
+
+Measured contrast (WCAG): paper on pine 15.1, gold on pine 9.1, mist on pine
+9.2, beige on pine 5.1, soft on paper 7.8, beige-ink on paper 5.3.
+**Gold is never text on paper (1.65:1). Beige is never text on paper (2.98:1).**
+Inactive service headings on paper use pine at 56% opacity (above 3:1, large text).
+
+Bands alternate pine and paper in full-width fields. No gradients as
+decoration; the only gradients are scrims under text on video.
+
+## 4. Type
+
+| Role | Face | Spec |
+|---|---|---|
+| Headlines, UI, body | Inter Tight | 600 for H1–H3, tracking −0.035 to −0.045em, line-height 0.98–1.05; body 400, 17px, 1.55 |
+| Voices and work | Instrument Serif | Project names in scenes, testimonial quotes, comments, tile titles, prices |
+| Labels | Inter Tight 500 | 14px mobile / 15px desktop, uppercase, 0.15em, solid colour, no dots, no pills, 16–32px gap to what follows |
+
+The split is the system: **grotesk says what we do, serif carries other
+people's words and the work's names.** Do not put serif in UI or grotesk in quotes.
+
+Scale (desktop / mobile): H1 92 / 40–64 (fluid), H2 76 / 36, scene title 132 / 52,
+H3 54 / 30, body 17–20 / 17, caption 15 / 14. Nothing below 13px. Measure under
+75 characters for Latin body text.
+
+Labels are used only where they carry information (service type on a tile,
+kind of project in a scene, the tagline). Never as an eyebrow above every
+section heading. DM Mono is retired.
+
+## 5. Layout
+
+- Content max 1360px, side gutter `max(20px, 4.5vw)`.
+- 12-column grid on desktop, 4 on mobile. Section heads are 7/5 (heading left,
+  lede right, bottom-aligned). Hero is 5/7 (copy left, loop right).
+- Spacing steps: 4/8/12/16/24/32/48/64/96/128. Section padding
+  `clamp(80px, 10vw, 150px)`.
+- Vary density on purpose: full-bleed film, split media + comments, an
+  offset pair of tall videos, a ruled list. Never the same card grid twice.
+- Radius: media 12–16px, buttons fully round, full-bleed bands 0.
+- Mobile is recomposed, not shrunk: the hero loop goes on top (2 columns,
+  58svh) with the statement under it; full-bleed films become 16:9 with text
+  below; services show the sample inline under the open row.
+
+## 6. Arabic / RTL (when the Arabic site ships)
+
+- Fonts: IBM Plex Sans Arabic for UI and body, Alexandria for display. Test
+  real headlines, numbers and mixed Arabic/English first.
+- No letter-spacing on Arabic, ever. No uppercase rules apply. Line-height
+  about 0.15 higher than the Latin equivalent.
+- `dir="rtl"` on `<html>`, `dir="auto"` / `<bdi>` for mixed strings, CSS logical
+  properties only (`margin-inline-start`, `padding-inline`, `inset-inline`).
+- Mirror layout and arrows; never mirror video or logos.
+- Never split Arabic words into letters for animation.
+
+## 7. Motion
+
+One orchestrated moment: the hero loop. Everything else moves only when the
+visitor acts.
+
+| Motion | Spec |
+|---|---|
+| Hero columns | CSS translateY loop, 64–78s per cycle, alternate directions; pause on hover, focus and when off screen |
+| Video | Loads and plays only while on screen (IntersectionObserver); poster first |
+| Hover | 150–250ms; tile media scale 1.03 over 600ms |
+| Service row open | 450ms, `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Viewer open | native `<dialog>`, focus returns to the opener |
+| Page transition | 300–700ms curtain, never blocks navigation |
+
+No fade-in-on-scroll for content. Content is visible at load. No scroll
+hijacking. `prefers-reduced-motion`: columns stop, videos show posters, all
+transitions off; nothing is lost.
+
+## 8. Components
+
+1. **Hero** — H1 states the offer, lede says who it is for and what is
+   included, one gold "Request a quote" + text link "See the work", tagline as
+   a label. Loop tiles are buttons that open the viewer; caption = service
+   label over serif title.
+2. **Services index** — ruled list of five services. One open at a time:
+   description + deliverables expand, a sticky 4:5 preview plays that
+   service's sample (inline thumbnail on mobile). No icon-in-a-square.
+3. **Work scenes** — full-bleed film with serif title and "Watch the film";
+   split scene (video + comments); offset pair of tall videos on paper.
+4. **Placeholder** — dashed gold outline, faint diagonal hatch, gold tag
+   "Needs content: …" that says exactly what to supply. Shipping with a
+   placeholder visible is a release blocker.
+5. **Testimonials** — native horizontal scroll-snap, one large serif quote per
+   slide, name + role + optional photo, prev/next buttons and arrow keys.
+6. **Pricing** — three packages from the brochure, middle one on pine; one
+   shared "Request a quote" row under them. No button per card.
+7. **Contact** — name, email or WhatsApp, service chips, free text. Errors
+   say what to add; success says what happens next.
+
+## 9. Anti-AI checklist (run on screenshots, not code)
+
+Reject the page if any of these appear without a reason written here:
+purple/blue gradients; identical rounded cards in every section; icon in a
+coloured square per service; centred hero with two buttons; bento grids;
+floating shapes; glow; stock people in offices; "innovative solutions"-type
+claims; fake testimonials, stats or logos; fade-in on every element; one
+radius everywhere; same section layout repeated; default shadcn look;
+decorative pills; tracked-caps eyebrow over every heading; middle-dot meta
+strings; "→" appended to every link; one coloured word in a headline.
+
+Ask: could a competitor's name replace ours without the page feeling wrong?
+Can the idea be said in one sentence? Is mobile composed, or just smaller?
+
+## 10. Quality gates
+
+- Lighthouse Performance ≥ 90, Accessibility ≥ 95 (documented setup).
+- LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1.
+- Contrast: 4.5:1 text, 3:1 large text and UI.
+- Keyboard: every action reachable, focus always visible (gold, 2px, 3px offset).
+- Zero horizontal overflow at 320, 360, 390, 430, 768, 1024, 1280, 1440, 1920.
+- Screenshots at 1440 and 390 reviewed before every hand-off; anything not
+  tested is reported as untested, not passed.
