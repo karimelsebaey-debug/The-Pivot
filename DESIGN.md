@@ -57,7 +57,7 @@ decoration; the only gradients are scrims under text on video.
 | Role | Face | Spec |
 |---|---|---|
 | Headlines, UI, body | Inter Tight | 600 for H1–H3, tracking −0.035 to −0.045em, line-height 0.98–1.05; body 400, 17px, 1.55 |
-| Voices and work | Instrument Serif | Project names in scenes, testimonial quotes, comments, tile titles, prices |
+| Voices and work | Instrument Serif | Project names in scenes, testimonial quotes, comments, tile titles. Prices are grotesk (Superside style), never serif |
 | Labels | Inter Tight 500 | 14px mobile / 15px desktop, uppercase, 0.15em, solid colour, no dots, no pills, 16–32px gap to what follows |
 
 The split is the system: **grotesk says what we do, serif carries other
@@ -130,8 +130,16 @@ transitions off; nothing is lost.
    placeholder visible is a release blocker.
 5. **Testimonials** — native horizontal scroll-snap, one large serif quote per
    slide, name + role + optional photo, prev/next buttons and arrow keys.
-6. **Pricing** — three packages from the brochure, middle one on pine; one
-   shared "Request a quote" row under them. No button per card.
+6. **Pricing** (Superside layout, Kimo 2026-12-12) — per tab: three package
+   cards plus a fourth beige "Whole campaign" card. Cards: 28px radius, light
+   #FAFBF4, the most complete one on pine with a gold "Most complete" pill and
+   gold CTA, the custom one on beige #E9DFCB. Inside: big grotesk title
+   (~46px, weight 400), one-line subtitle (~21px), "From $X /mo" with a 58px
+   grotesk price, "Before the offer $Y" struck, ✓ checklist that starts with
+   "Everything in <previous>", full-width 60px pill CTA at the bottom. Rows
+   align across cards with subgrid on desktop. Ads tab keeps the price table
+   in a light 28px card; ads and web tabs end with a wide beige "Need more
+   than one service?" strip.
 7. **Contact** — name, email or WhatsApp, service chips, free text. Errors
    say what to add; success says what happens next.
 
