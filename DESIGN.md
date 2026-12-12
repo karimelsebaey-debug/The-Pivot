@@ -137,7 +137,9 @@ transitions off; nothing is lost.
    (~46px, weight 400), one-line subtitle (~21px), "From $X /mo" with a 58px
    grotesk price, "Before the offer $Y" struck, ✓ checklist that starts with
    "Everything in <previous>", full-width 60px pill CTA at the bottom.
-   Prices shown are the brochure's REGULAR prices (Kimo chose 2026-12-12).
+   Prices come from Kimo's final 2026 list (The-Pivot-Prices-2026-Final.md,
+   13 Dec 2026): final starting prices, no struck prices, no offer line.
+   (Earlier rule, still true: never show a discount as numbers.)
    Discounts never appear as numbers on the site; a time-limited offer is one
    quiet line under the heading that sends people to WhatsApp, removed when
    the offer ends. One "Most requested" pill per tab at most. Rows
