@@ -136,10 +136,17 @@ transitions off; nothing is lost.
    gold CTA, the custom one on beige #E9DFCB. Inside: big grotesk title
    (~46px, weight 400), one-line subtitle (~21px), "From $X /mo" with a 58px
    grotesk price, "Before the offer $Y" struck, ✓ checklist that starts with
-   "Everything in <previous>", full-width 60px pill CTA at the bottom. Rows
-   align across cards with subgrid on desktop. Ads tab keeps the price table
-   in a light 28px card; ads and web tabs end with a wide beige "Need more
-   than one service?" strip.
+   "Everything in <previous>", full-width 60px pill CTA at the bottom.
+   Prices shown are the brochure's REGULAR prices (Kimo chose 2026-12-12).
+   Discounts never appear as numbers on the site; a time-limited offer is one
+   quiet line under the heading that sends people to WhatsApp, removed when
+   the offer ends. One "Most requested" pill per tab at most. Rows
+   align across cards with subgrid on desktop. Homepage shows packages with From prices only (Kimo chose 2026-12-12):
+   the Ads tab is UGC / Motion graphics / Premium (dark) / Whole campaign.
+   The full ads table and the other-services list live on a separate
+   Pricing page, linked by "See every price". The contact form asks the
+   budget as chips: Under $100, $100 to $300, $300 to $1,000, Over $1,000,
+   Not sure yet.
 7. **Contact** — name, email or WhatsApp, service chips, free text. Errors
    say what to add; success says what happens next.
 
