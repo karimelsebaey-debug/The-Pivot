@@ -27,6 +27,7 @@ export const M: Record<string, Media> = {
   overdose: { l: 1, k: 'Product commercial', t: 'Overdose', n: 'A 15-second commercial for a hot-chicken burger.' },
   niroufo: { l: 1, k: 'UGC product demo', t: 'Niroufo', n: 'A presenter tries a cordless vacuum at home and gives her honest take.' },
   lipbalm: { l: 1, k: 'UGC review', t: 'Lip balm', n: 'A selfie-style review of a lip balm, in the presenter’s own words.' },
+  robogeex: { l: 1, client: 1, k: 'Client project', t: 'RoboGeex', n: 'A cut from a 60-second animated ad for a robotics and coding academy for kids.' },
   jias: { l: 1, client: 1, k: 'Client project', t: 'Jias Print', n: 'A presenter shows every print product, from business cards to catalogues.' },
   nona: { l: 1, k: 'Jewellery film', t: 'Since 1975', n: 'One bracelet passed through three generations. A mock-up film for a jewellery house.' },
   website: { k: 'Website design', t: 'Landing page', n: 'A conversion landing page, shown as it scrolls.' },
