@@ -64,7 +64,11 @@ const tierCards = (g: TierGroup) =>
     })
     .join('')}${CUSTOM}</div>`
 
-export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
+export type HomeMode = 'home' | 'pricing' | 'work'
+
+/* home: the full page. pricing: /pricing (same markup, other sections hidden). work: /selected-work (work + testimonials only). */
+export function initHome(root: HTMLElement, mode: HomeMode): () => void {
+  const pricingOnly = mode === 'pricing'
   const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector(sel) as T
   const $$ = <T extends Element = HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)]
   const ac = new AbortController()
@@ -74,16 +78,17 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
 
   /* lists */
   const loops = $('#loops')
-  loops.innerHTML = COLS.map(
+  if (loops) loops.innerHTML = COLS.map(
     (c, i) =>
       `<div class="col${i === 1 ? ' down' : ''}"><div class="track" style="--dur:${[64, 78, 70][i]}s">${c.map((id) => tile(id)).join('')}${c.map((id) => tile(id, true)).join('')}</div></div>`,
   ).join('')
-  $('#ugc-row').innerHTML = UGC.map(
+  const ugcRow = $('#ugc-row')
+  if (ugcRow) ugcRow.innerHTML = UGC.map(
     (id) =>
       `<button data-open="${id}" aria-label="${esc(M[id].t)}, ${esc(M[id].k)}. Watch with sound">${mediaEl(id)}<span class="cap"><b>${esc(M[id].t)}</b><span>${esc(M[id].k)}</span></span></button>`,
   ).join('')
   const list = $('#svc-list')
-  list.innerHTML = SERVICES.map(
+  if (list) list.innerHTML = SERVICES.map(
     (s, i) =>
       `<li${i ? '' : ' class="on"'}><button class="svc-row" data-i="${i}" aria-expanded="${!i}"><h3>${esc(s.h)}</h3><span class="k">${esc(s.k)}</span><p>${esc(s.p)}</p><ul>${s.d.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></button><div class="thumb">${mediaEl(s.m)}</div></li>`,
   ).join('')
@@ -106,6 +111,7 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
   /* services: one live preview; a new card deals in over the old one */
   const preview = $('#preview')
   const setPreview = (i: number) => {
+    if (!preview) return
     const s = SERVICES[i]
     const layer = document.createElement('div')
     layer.className = 'layer'
@@ -128,7 +134,7 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
     if (k === 'web') return webCards()
     return tierCards(TIERS[k as keyof typeof TIERS])
   }
-  tabs.innerHTML = TABS.map(
+  if (tabs) tabs.innerHTML = TABS.map(
     ([k, l], i) => `<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="${!i}" aria-controls="panel" tabindex="${i ? -1 : 0}">${l}</button>`,
   ).join('')
   const selTab = (k: string, focus?: boolean) => {
@@ -141,28 +147,30 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
     panel.setAttribute('aria-labelledby', 'tab-' + k)
     panel.innerHTML = renderPanel(k)
   }
-  tabs.addEventListener('click', (e) => {
+  tabs?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button')
     if (b?.dataset.k) selTab(b.dataset.k)
   })
-  tabs.addEventListener('keydown', (e) => {
+  tabs?.addEventListener('keydown', (e) => {
     const ks = TABS.map((t) => t[0])
     const cur = ks.indexOf(tabs.querySelector<HTMLButtonElement>('[aria-selected=true]')?.dataset.k ?? 'ads')
     if (e.key === 'ArrowRight') { e.preventDefault(); selTab(ks[(cur + 1) % ks.length], true) }
     if (e.key === 'ArrowLeft') { e.preventDefault(); selTab(ks[(cur - 1 + ks.length) % ks.length], true) }
   })
-  selTab('ads')
-  if (pricingOnly)
+  if (tabs) selTab('ads')
+  if (mode !== 'home')
     $$<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
       const h = a.getAttribute('href') as string
       if (!['#pricing', '#contact', '#main'].includes(h)) a.setAttribute('href', h === '#top' ? '/' : '/' + h)
     })
-  $('#idx').innerHTML = IDX.map(([n, d, p]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span><i><small>from</small>${usd(p)}</i></li>`).join('')
+  const idx = $('#idx')
+  if (idx) idx.innerHTML = IDX.map(([n, d, p]) => `<li><b>${esc(n)}</b><span>${esc(d)}</span><i><small>from</small>${usd(p)}</i></li>`).join('')
 
   /* footer wordmark spans the full width */
   const wm = $('.wordmark')
-  const wmi = wm.querySelector('i') as HTMLElement
+  const wmi = wm?.querySelector('i') as HTMLElement
   const fitWM = () => {
+    if (!wm) return
     wm.style.fontSize = '100px'
     const cs = getComputedStyle(wm)
     const room = wm.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
@@ -180,25 +188,25 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
 
   let cur = 0
   const activate = (i: number) => {
-    list.querySelectorAll(':scope > li').forEach((li, j) => {
+    list?.querySelectorAll(':scope > li').forEach((li, j) => {
       li.classList.toggle('on', j === i)
       li.querySelector('.svc-row')?.setAttribute('aria-expanded', String(j === i))
     })
     setPreview(i)
   }
-  list.addEventListener('click', (e) => {
+  list?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('.svc-row')
     if (b) { cur = +(b.dataset.i ?? 0); activate(cur) }
   })
-  if (matchMedia('(hover:hover)').matches)
+  if (list && matchMedia('(hover:hover)').matches)
     list.addEventListener('mouseover', (e) => {
       const b = (e.target as Element).closest<HTMLElement>('.svc-row')
       if (b && +(b.dataset.i ?? 0) !== cur) { cur = +(b.dataset.i ?? 0); activate(cur) }
     })
 
   /* hero loop pauses when off screen */
-  const hio = new IntersectionObserver(([e]) => loops.classList.toggle('paused', !e.isIntersecting))
-  hio.observe(loops)
+  const hio = new IntersectionObserver(([e]) => loops?.classList.toggle('paused', !e.isIntersecting))
+  if (loops) hio.observe(loops)
   observers.push(hio)
 
   /* viewer */
@@ -252,19 +260,21 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
   )
   observers.push(secIO)
   ;['work', 'services', 'pricing', 'contact'].forEach((id) => { const el = root.querySelector('#' + id); if (el) secIO.observe(el) })
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 40)
-  addEventListener('scroll', onScroll, { passive: true, signal })
-  onScroll()
-  const burger = $('#burger')
-  const setMenu = (open: boolean) => {
-    root.classList.toggle('menu-open', open)
-    burger.setAttribute('aria-expanded', String(open))
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
-    nav.classList.toggle('solid', open || scrollY > 40)
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('solid', scrollY > 40)
+    addEventListener('scroll', onScroll, { passive: true, signal })
+    onScroll()
+    const burger = $('#burger')
+    const setMenu = (open: boolean) => {
+      root.classList.toggle('menu-open', open)
+      burger.setAttribute('aria-expanded', String(open))
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+      nav.classList.toggle('solid', open || scrollY > 40)
+    }
+    burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')))
+    $('#sheet').addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setMenu(false) })
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false) }, { signal })
   }
-  burger.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')))
-  $('#sheet').addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setMenu(false) })
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false) }, { signal })
 
   /* testimonials */
   const q = $('#quotes')
@@ -292,7 +302,7 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
   /* contact form (not sent anywhere yet) */
   const form = $<HTMLFormElement>('#form')
   const err = $('#e-top')
-  form.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', (e) => {
     e.preventDefault()
     const fN = $<HTMLInputElement>('#f-name')
     const fR = $<HTMLInputElement>('#f-reach')
@@ -322,13 +332,13 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
       if (!ok) return
       /* hero: the headline rises word by word, the reels slide up; scrolling away splits them apart */
       const h1 = $('#h1')
-      if (!h1.querySelector('.w')) h1.innerHTML = (h1.textContent ?? '').trim().split(' ').map((w) => `<span class="w"><span>${esc(w)}</span></span>`).join(' ')
+      if (h1 && !h1.querySelector('.w')) h1.innerHTML = (h1.textContent ?? '').trim().split(' ').map((w) => `<span class="w"><span>${esc(w)}</span></span>`).join(' ')
       const cols = $$('#loops .col')
-      gsap.timeline({ defaults: { ease: 'expo.out' } })
+      if (h1) gsap.timeline({ defaults: { ease: 'expo.out' } })
         .from(root.querySelectorAll('#h1 .w>span'), { yPercent: 110, duration: 1.1, stagger: 0.07 }, 0.15)
         .from(root.querySelectorAll('.hero .lede, .hero-actions'), { y: 24, opacity: 0, duration: 0.9, stagger: 0.1 }, 0.55)
         .from(cols, { yPercent: 18, opacity: 0, duration: 1.4, stagger: 0.12 }, 0.1)
-      if (wide) {
+      if (wide && h1) {
         const out = { trigger: $('.hero'), start: 'top top', end: 'bottom top', scrub: 0.5 }
         gsap.to($('.hero-copy'), { x: -80, opacity: 0.15, ease: 'none', scrollTrigger: out })
         cols.forEach((c, i) => gsap.to(c, { yPercent: [-14, 10, -22][i], ease: 'none', scrollTrigger: out }))
@@ -353,8 +363,8 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
         )
       }
       /* UGC phones start as a fanned stack and deal out into the row */
-      if (mid) {
-        const row = $('#ugc-row')
+      if (mid && ugcRow) {
+        const row = ugcRow
         const cards = [...row.children] as HTMLElement[]
         const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 88%', end: 'top 30%', scrub: 0.6 } })
         cards.forEach((c, i) =>
@@ -369,7 +379,7 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
         tl.from(cards.map((c) => c.querySelector('.cap')), { autoAlpha: 0, duration: 0.25 }, 0.75)
       }
       /* footer wordmark letters rise into place */
-      gsap.from(root.querySelectorAll('.wordmark span'), {
+      if (wm) gsap.from(root.querySelectorAll('.wordmark span'), {
         yPercent: 105, stagger: 0.04, ease: 'none',
         scrollTrigger: { trigger: $('footer.site'), start: 'top 95%', end: 'bottom bottom', scrub: 0.5 },
       })
@@ -383,7 +393,7 @@ export function initHome(root: HTMLElement, pricingOnly: boolean): () => void {
     ac.abort()
     observers.forEach((o) => o.disconnect())
     mm.revert()
-    gsap.killTweensOf(preview.children)
+    if (preview) gsap.killTweensOf(preview.children)
     if (dlg.open) dlg.close()
   }
 }

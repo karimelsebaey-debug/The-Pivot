@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function PricingPage() {
-  return <HomePage pricingOnly />
+  return <HomePage mode="pricing" />
 }

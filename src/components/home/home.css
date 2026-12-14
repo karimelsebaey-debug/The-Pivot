@@ -445,3 +445,8 @@ html:has(.pv){scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 .pv *,.pv *::before,.pv *::after{transition-duration:0s!important}}
 .pv .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .pv .hero h1 .w>span{display:inline-block}
+
+/* /selected-work: work + testimonials inside the site header and footer */
+.pv.pw h1{font-size:clamp(36px,5.2vw,76px)}
+.pv.pw .head h1{max-width:16ch}
+.pv.pw .work-head{padding-top:calc(var(--header-height,80px) + clamp(48px,6vw,96px))}
