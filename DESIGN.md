@@ -199,9 +199,8 @@ Can the idea be said in one sentence? Is mobile composed, or just smaller?
   unveiled cartoon girl and cannot be shown.
 - Kimo's testimonial videos are text-on-card animations, so the site uses the
   real text instead (readable, translatable, indexable).
-- "From the comments": 11 real comments on our motion graphics, right-to-left
-  columns, gold right rule, translation and handle under each. They are not
-  attached to any one project.
+- Social comments are NOT shown on the site (Kimo, 2026-12-14: not
+  professional enough next to client testimonials). Only client testimonials.
 - Porta Espresso Bar is a client (owner testimonial). Only a watermarked
   PREVIEW cut of its ad exists; replace with the final file before launch.
 
@@ -218,5 +217,5 @@ motion nothing is registered and the finished layout shows.
   0.94 and dims. Desktop only; mobile shows plain cards.
 - UGC: the four phones start as a fanned stack and deal out into the row
   (768px and up).
-Held back: scattered short comments around "From the comments", and a
-full-width "The Pivot" wordmark in the footer.
+- Footer: a full-width "The Pivot" wordmark, sized by JS to span the width,
+  letters rise into place as the footer scrolls in.
