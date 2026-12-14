@@ -1216,8 +1216,7 @@ a.footer-col-title:hover { color: var(--color-accent); }
   justify-content: space-between;
   gap: 24px;
 }
-.footer-logo { display: block; width: 150px; height: 84px; position: relative; margin-left: -18px; }
-.footer-logo img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.footer-logo { display: inline-flex; align-items: center; text-decoration: none; }
 .footer-social { list-style: none; display: flex; gap: 10px; }
 .footer-social-icon {
   display: flex;

@@ -12,6 +12,14 @@ const cut = (from: string, to: string) => {
   if (a < 0 || b < 0) throw new Error('home markup changed: ' + from)
   return HOME_MARKUP.slice(a, b + to.length)
 }
+/* home and /pricing use the site's own Navbar and Footer, so the page's own header, menu sheet and footer come out */
+const drop = (html: string, from: string, to: string) => {
+  const a = html.indexOf(from)
+  const b = html.indexOf(to, a)
+  if (a < 0 || b < 0) throw new Error('home markup changed: ' + from)
+  return html.slice(0, a) + html.slice(b + to.length)
+}
+const PAGE_MARKUP = drop(drop(drop(HOME_MARKUP, '<header class="nav"', '</header>'), '<nav class="sheet"', '</nav>'), '<footer class="site">', '</footer>')
 const WORK_MARKUP =
   '<main id="main">' +
   cut('<section id="work"', '</section>').replace('<h2 id="work-h">Selected work</h2>', '<h1 id="work-h">Selected work</h1>') +
@@ -32,7 +40,7 @@ export function HomePage({ mode = 'home' }: { mode?: HomeMode }) {
     <div
       ref={ref}
       className={mode === 'pricing' ? 'pv pp' : mode === 'work' ? 'pv pw' : 'pv'}
-      dangerouslySetInnerHTML={{ __html: mode === 'work' ? WORK_MARKUP : HOME_MARKUP }}
+      dangerouslySetInnerHTML={{ __html: mode === 'work' ? WORK_MARKUP : PAGE_MARKUP }}
     />
   )
 }

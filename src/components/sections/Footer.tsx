@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import { BrandLogo } from '@/components/brand/BrandLogo'
 import { PillCTA } from '@/components/ui/PillCTA'
 import { useReveal } from '@/lib/use-reveal'
 
@@ -63,7 +63,8 @@ const SIDE_COLUMNS: Column[] = [
   {
     title: 'THE PIVOT',
     items: [
-      { label: 'Selected Work', href: '/selected-work' },
+      { label: 'Our Work', href: '/selected-work' },
+      { label: 'Prices', href: '/pricing' },
       { label: 'Perspectives', href: '/perspectives' },
       { label: 'Contact Us', href: '/contact' },
     ],
@@ -140,7 +141,7 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
 
           <div className="footer-bottom">
             <Link href="/" aria-label="THE PIVOT home" className="footer-logo">
-              <Image src="/logo.png" alt="" width={140} height={140} style={{ filter: 'brightness(0) invert(1)', objectFit: 'contain' }} />
+              <BrandLogo tone="light" size={44} />
             </Link>
 
             <ul className="footer-social" aria-label="Social">

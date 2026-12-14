@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Navbar } from '@/components/nav/Navbar'
+import { Footer } from '@/components/sections/Footer'
 import { HomePage } from '@/components/home/HomePage'
 
 export const metadata: Metadata = {
@@ -8,5 +10,11 @@ export const metadata: Metadata = {
 }
 
 export default function PricingPage() {
-  return <HomePage mode="pricing" />
+  return (
+    <>
+      <Navbar />
+      <HomePage mode="pricing" />
+      <Footer showCta={false} />
+    </>
+  )
 }

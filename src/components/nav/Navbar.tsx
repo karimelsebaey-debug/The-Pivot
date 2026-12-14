@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
+import { BrandLogo } from '@/components/brand/BrandLogo'
 import { MegaDropdown } from './MegaDropdown'
 import { PillCTA } from '@/components/ui/PillCTA'
 import { SERVICE_CATEGORIES } from '@/lib/services-data'
@@ -89,15 +89,8 @@ export function Navbar() {
         style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--container-px)' }}
       >
         {/* Logo */}
-        <Link href="/" style={{ display: 'flex', textDecoration: 'none', userSelect: 'none', position: 'relative', top: '-6px' }}>
-          <Image
-            src="/logo.png"
-            alt="The Pivot"
-            width={110}
-            height={110}
-            style={{ filter: (isLightBg && !scrolled) ? 'brightness(0)' : 'brightness(0) invert(1)', opacity: 0.9, transition: 'filter 200ms ease-in-out' }}
-            priority
-          />
+        <Link href="/" aria-label="The Pivot, home" style={{ display: 'flex', textDecoration: 'none', userSelect: 'none' }}>
+          <BrandLogo tone={(isLightBg && !scrolled) ? 'dark' : 'light'} size={32} />
         </Link>
 
         {/* Desktop nav */}
@@ -141,7 +134,8 @@ export function Navbar() {
           </div>
 
           {[
-            { label: 'Selected Work', href: '/selected-work' },
+            { label: 'Our Work', href: '/selected-work' },
+            { label: 'Prices', href: '/pricing' },
             { label: 'Consulting', href: '/capabilities/consultant' },
             { label: 'Perspectives', href: '/perspectives' },
           ].map((item) => (
@@ -218,8 +212,7 @@ export function Navbar() {
             zIndex: 1,
           }}>
             <Link href="/" onClick={() => setMenuOpen(false)}>
-              <Image src="/logo.png" alt="The Pivot" width={80} height={80}
-                style={{ filter: 'brightness(0)', opacity: 0.85 }} />
+              <BrandLogo tone="dark" size={30} />
             </Link>
             <button
               onClick={() => setMenuOpen(false)}
@@ -352,7 +345,8 @@ export function Navbar() {
 
             <div style={{ borderTop: '1px solid rgba(10,33,31,0.15)', paddingTop: 8, marginTop: 8 }}>
               {[
-                { label: 'Selected Work', href: '/selected-work' },
+                { label: 'Our Work', href: '/selected-work' },
+                { label: 'Prices', href: '/pricing' },
                 { label: 'Consulting', href: '/capabilities/consultant' },
                 { label: 'Perspectives', href: '/perspectives' },
                   ].map((item) => (
