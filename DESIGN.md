@@ -209,8 +209,12 @@ Can the idea be said in one sentence? Is mobile composed, or just smaller?
 One move per section, GSAP + ScrollTrigger (same library as the Next.js site,
 so it ports directly). Starting states are set from JS only; with reduced
 motion nothing is registered and the finished layout shows.
-- Work: the Nona film grows from an inset rounded card to full bleed
-  (clip-path inset, video scale 1.18 to 1, scrubbed).
+- Work (2026-12-14, Kimo's "Surface film" reference): a film strip of five
+  full-width films (Since 1975, Rahhal, Crunch Box, Aurelia Gold, Dive watch).
+  Each tilts in from below (rotateX 48deg, slight rotateZ, scale .72), lies
+  flat at the centre with its title, then tilts out above. Vertical films sit
+  on a blurred copy of their poster. Replaced the Nona expand and the Crunch
+  split scene.
 - Services: choosing a service deals the new preview card in, tilted, over
   the old one (user-triggered, 0.6s expo.out).
 - Process: four sticky cards with a video each; the covered card shrinks to
@@ -219,3 +223,9 @@ motion nothing is registered and the finished layout shows.
   (768px and up).
 - Footer: a full-width "The Pivot" wordmark, sized by JS to span the width,
   letters rise into place as the footer scrolls in.
+- Hero (added 2026-12-14): on load the headline rises word by word from a mask
+  and the reel columns slide up; scrolling away fades the copy left and moves
+  the three columns at different speeds.
+- Prototype only: a gold bar tells a reviewer whose device has animations off
+  that the motion is paused, with a "Show the motion" button (stored in
+  localStorage). The real site keeps respecting reduced motion.
