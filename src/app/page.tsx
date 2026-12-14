@@ -1,29 +1,12 @@
-import { Navbar } from '@/components/nav/Navbar'
-import { VerticalLoopHero } from '@/components/sections/VerticalLoopHero'
-import { HomeServices } from '@/components/sections/home/HomeServices'
-import { HomeThinking } from '@/components/sections/home/HomeThinking'
-import { HomeProcess } from '@/components/sections/home/HomeProcess'
-import { Footer } from '@/components/sections/Footer'
-import { ProjectViewerProvider } from '@/components/work/ProjectViewer'
+import type { Metadata } from 'next'
+import { HomePage } from '@/components/home/HomePage'
+
+export const metadata: Metadata = {
+  title: 'The Pivot | Ads, motion graphics and websites',
+  description: 'A creative studio for founders and brand teams. Ads, motion graphics, UGC, brand identity, websites and social media, from one team.',
+  alternates: { canonical: '/' },
+}
 
 export default function Home() {
-  return (
-    <>
-      <Navbar />
-      <ProjectViewerProvider>
-        <main>
-          {/* 1. Opening with the work */}
-          <VerticalLoopHero />
-          {/* 2. Services & expertise */}
-          <HomeServices />
-          {/* 3. Why: visual proof from the concepts */}
-          <HomeThinking />
-          {/* 4. How we work together */}
-          <HomeProcess />
-        </main>
-      </ProjectViewerProvider>
-      {/* 5. Contact CTA + 6. footer */}
-      <Footer />
-    </>
-  )
+  return <HomePage />
 }

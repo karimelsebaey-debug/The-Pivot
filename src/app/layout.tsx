@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Instrument_Serif, Inter_Tight, DM_Mono } from 'next/font/google'
+import { Instrument_Serif, Inter_Tight, DM_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { LenisProvider } from '@/lib/lenis'
 import { PageTransition } from '@/components/ui/PageTransition'
 import './globals.css'
@@ -16,6 +16,13 @@ const interTight = Inter_Tight({
   weight: ['300', '400', '500', '600'],
   subsets: ['latin'],
   variable: '--font-body',
+  display: 'swap',
+})
+
+const plexArabic = IBM_Plex_Sans_Arabic({
+  weight: ['400', '500', '600'],
+  subsets: ['arabic'],
+  variable: '--font-arabic',
   display: 'swap',
 })
 
@@ -73,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${interTight.variable} ${dmMono.variable}`}
+      className={`${instrumentSerif.variable} ${interTight.variable} ${dmMono.variable} ${plexArabic.variable}`}
       style={{ background: '#0A211F' }}
     >
       <body style={{ background: '#0A211F' }}>
