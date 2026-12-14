@@ -1206,40 +1206,84 @@ a.footer-col-title:hover { color: var(--color-accent); }
   transition: color 0.2s var(--ease);
 }
 .footer-link:hover { color: #F2F4E7; text-decoration: underline; text-underline-offset: 4px; }
+/* Bottom bar, after the Superside footer: brand and copyright, legal links, big social circles and a gold P badge */
 .footer-bottom {
   margin-top: clamp(48px, 6vw, 72px);
-  padding-top: 32px;
+  padding-top: 36px;
   border-top: 1px solid rgba(242, 244, 231, 0.14);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto auto auto;
   justify-content: space-between;
-  gap: 24px;
+  align-items: end;
+  gap: 28px 32px;
+  font-family: var(--font-body);
 }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .footer-logo { display: inline-flex; align-items: center; text-decoration: none; }
-.footer-social { list-style: none; display: flex; gap: 10px; }
+.footer-copy { white-space: nowrap; font-size: 1.125rem; line-height: 1.4; color: rgba(242, 244, 231, 0.7); }
+.footer-legal { list-style: none; display: flex; flex-wrap: nowrap; gap: 8px 36px; align-self: end; }
+.footer-legal-link {
+  white-space: nowrap;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: rgba(242, 244, 231, 0.7);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color 0.2s var(--ease);
+}
+.footer-legal-link:hover { color: #F2F4E7; }
+.footer-end { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); align-self: center; }
+.footer-social { list-style: none; display: flex; gap: 12px; }
 .footer-social-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  border: 1px solid rgba(242, 244, 231, 0.4);
+  border: 1.5px solid #F2F4E7;
   color: #F2F4E7;
-  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.footer-social-icon:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-ink); }
-.footer-legal {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: rgba(242, 244, 231, 0.66);
+.footer-social-icon svg { width: 30px; height: 30px; }
+.footer-social-icon:hover { background: #F2F4E7; color: #0A211F; }
+.footer-social-icon:active { transform: scale(0.96); }
+.footer-badge {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: #EAB840;
+  flex: none;
 }
-.footer-legal ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 20px; }
-.footer-legal .footer-link { font-size: 0.85rem; }
+.footer-badge span {
+  width: 30px;
+  height: 36px;
+  background: #0A211F;
+  -webkit-mask: url(/home/logo-p.png) center / contain no-repeat;
+  mask: url(/home/logo-p.png) center / contain no-repeat;
+}
+@media (max-width: 1520px) {
+  .footer-legal { gap: 8px 24px; }
+  .footer-social { gap: 10px; }
+  .footer-social-icon { width: 62px; height: 62px; }
+  .footer-social-icon svg { width: 26px; height: 26px; }
+  .footer-badge { width: 56px; height: 56px; }
+}
+@media (max-width: 1300px) {
+  .footer-bottom { grid-template-columns: 1fr; justify-content: stretch; align-items: start; }
+  .footer-legal { flex-wrap: wrap; }
+  .footer-end { align-self: start; }
+}
+@media (max-width: 600px) {
+  .footer-end { width: 100%; justify-content: space-between; gap: 12px; }
+  .footer-social { gap: 6px; }
+  .footer-social-icon { width: 48px; height: 48px; }
+  .footer-social-icon svg { width: 21px; height: 21px; }
+  .footer-badge { width: 48px; height: 48px; }
+  .footer-badge span { width: 24px; height: 29px; }
+  .footer-copy, .footer-legal-link { font-size: 1rem; }
+  .footer-legal { gap: 8px 24px; }
+}

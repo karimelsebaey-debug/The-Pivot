@@ -78,12 +78,13 @@ const LEGAL: LinkItem[] = [
   { label: 'DMCA', href: '/terms-of-use#dmca' },
 ]
 
+// Solid glyphs in large outlined circles, after the Superside footer
 const SOCIAL = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/138514670/posts/?feedView=all', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> },
-  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61592888330472', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> },
-  { label: 'Instagram', href: 'https://www.instagram.com/thepivotonline', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> },
-  { label: 'YouTube', href: 'https://www.youtube.com/@ThePivot.online', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88-.46 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg> },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@thepivot.online', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg> },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/138514670/posts/?feedView=all', icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg> },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61592888330472', icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.6c0-.85.2-1.3 1.5-1.3H17V2.1C16.6 2 15.4 2 14.1 2 11.3 2 9.6 3.7 9.6 6.6v1.9H7v3.4h2.6V22H14V11.9h2.9l.4-3.4z"/></svg> },
+  { label: 'Instagram', href: 'https://www.instagram.com/thepivotonline', icon: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor" stroke="none"/></svg> },
+  { label: 'YouTube', href: 'https://www.youtube.com/@ThePivot.online', icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path fillRule="evenodd" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.3V8.7L15.5 12z"/></svg> },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@thepivot.online', icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round"><path d="M15.6 2.5c.3 2.6 2 4.3 4.6 4.5v3.3c-1.7 0-3.3-.5-4.6-1.4v6.4a5.9 5.9 0 1 1-5.9-5.9h.6v3.4a2.6 2.6 0 1 0 2 2.5V2.5z"/></svg> },
 ]
 
 function FooterColumn({ col }: { col: Column }) {
@@ -140,27 +141,30 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
           </nav>
 
           <div className="footer-bottom">
-            <Link href="/" aria-label="THE PIVOT home" className="footer-logo">
-              <BrandLogo tone="light" size={44} />
-            </Link>
+            <div className="footer-brand">
+              <Link href="/" aria-label="The Pivot, home" className="footer-logo">
+                <BrandLogo tone="light" size={44} />
+              </Link>
+              <p className="footer-copy">© {new Date().getFullYear()} The Pivot. All rights reserved.</p>
+            </div>
 
-            <ul className="footer-social" aria-label="Social">
-              {SOCIAL.map(({ label, href, icon }) => (
-                <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="footer-social-icon">
-                    {icon}
-                  </a>
-                </li>
+            <ul className="footer-legal" aria-label="Legal">
+              {LEGAL.map((item) => (
+                <li key={item.href}><Link href={item.href} className="footer-legal-link">{item.label}</Link></li>
               ))}
             </ul>
 
-            <div className="footer-legal">
-              <span>© {new Date().getFullYear()} The Pivot. All rights reserved.</span>
-              <ul>
-                {LEGAL.map((item) => (
-                  <li key={item.href}><Link href={item.href} className="footer-link">{item.label}</Link></li>
+            <div className="footer-end">
+              <ul className="footer-social" aria-label="Social">
+                {SOCIAL.map(({ label, href, icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="footer-social-icon">
+                      {icon}
+                    </a>
+                  </li>
                 ))}
               </ul>
+              <Link href="/" aria-label="The Pivot, home" className="footer-badge"><span aria-hidden="true" /></Link>
             </div>
           </div>
         </div>
