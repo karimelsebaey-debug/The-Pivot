@@ -204,3 +204,19 @@ Can the idea be said in one sentence? Is mobile composed, or just smaller?
   attached to any one project.
 - Porta Espresso Bar is a client (owner testimonial). Only a watermarked
   PREVIEW cut of its ad exists; replace with the final file before launch.
+
+## 14. Scroll motion (2026-12-14, reference: Kimo's TEINTE screen recording)
+
+One move per section, GSAP + ScrollTrigger (same library as the Next.js site,
+so it ports directly). Starting states are set from JS only; with reduced
+motion nothing is registered and the finished layout shows.
+- Work: the Nona film grows from an inset rounded card to full bleed
+  (clip-path inset, video scale 1.18 to 1, scrubbed).
+- Services: choosing a service deals the new preview card in, tilted, over
+  the old one (user-triggered, 0.6s expo.out).
+- Process: four sticky cards with a video each; the covered card shrinks to
+  0.94 and dims. Desktop only; mobile shows plain cards.
+- UGC: the four phones start as a fanned stack and deal out into the row
+  (768px and up).
+Held back: scattered short comments around "From the comments", and a
+full-width "The Pivot" wordmark in the footer.
