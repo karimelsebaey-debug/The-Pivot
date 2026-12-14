@@ -1,25 +1,29 @@
-/* The Pivot logo: the gold P arrow mark with the name set in Inter Tight.
-   tone="light" for dark backgrounds, tone="dark" for light ones. The mark stays gold on both. */
-export function BrandLogo({ tone = 'light', size = 32 }: { tone?: 'light' | 'dark'; size?: number }) {
+/* The Pivot logo: a small "The" over "Pivot", whose P is the gold arrow mark.
+   size is the font size of "Pivot" in px. tone="light" for dark backgrounds, "dark" for light ones; the mark stays gold. */
+export function BrandLogo({ tone = 'light', size = 30 }: { tone?: 'light' | 'dark'; size?: number }) {
   return (
     <span
+      role="img"
+      aria-label="The Pivot"
       style={{
         display: 'inline-flex',
-        alignItems: 'center',
-        gap: Math.round(size * 0.32),
+        flexDirection: 'column',
+        alignItems: 'flex-start',
         color: tone === 'light' ? '#F2F4E7' : '#0A211F',
         fontFamily: 'var(--font-body)',
-        fontWeight: 600,
-        fontSize: Math.round(size * 0.66),
         lineHeight: 1,
-        letterSpacing: '-0.03em',
         whiteSpace: 'nowrap',
         transition: 'color 200ms ease-in-out',
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/home/logo-p.png" alt="" width={Math.round(size * 0.845)} height={size} style={{ height: size, width: 'auto', display: 'block' }} />
-      The Pivot
+      <span aria-hidden="true" style={{ fontSize: Math.round(size * 0.36), fontWeight: 600, letterSpacing: '-0.01em', marginBottom: Math.round(size * 0.07) }}>
+        The
+      </span>
+      <span aria-hidden="true" style={{ fontSize: size, fontWeight: 700, letterSpacing: '-0.035em', display: 'inline-flex', alignItems: 'baseline' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/home/logo-p.png" alt="" width={120} height={142} style={{ height: '0.8em', width: 'auto', display: 'block', marginRight: '0.015em' }} />
+        <span>ivot</span>
+      </span>
     </span>
   )
 }

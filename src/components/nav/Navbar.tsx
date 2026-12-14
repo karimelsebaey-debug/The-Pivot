@@ -90,7 +90,7 @@ export function Navbar() {
       >
         {/* Logo */}
         <Link href="/" aria-label="The Pivot, home" style={{ display: 'flex', textDecoration: 'none', userSelect: 'none' }}>
-          <BrandLogo tone={(isLightBg && !scrolled) ? 'dark' : 'light'} size={32} />
+          <BrandLogo tone={(isLightBg && !scrolled) ? "dark" : "light"} size={30} />
         </Link>
 
         {/* Desktop nav */}
@@ -212,7 +212,7 @@ export function Navbar() {
             zIndex: 1,
           }}>
             <Link href="/" onClick={() => setMenuOpen(false)}>
-              <BrandLogo tone="dark" size={30} />
+              <BrandLogo tone="dark" size={28} />
             </Link>
             <button
               onClick={() => setMenuOpen(false)}
