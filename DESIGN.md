@@ -57,7 +57,7 @@ decoration; the only gradients are scrims under text on video.
 | Role | Face | Spec |
 |---|---|---|
 | Headlines, UI, body | Inter Tight | 600 for H1–H3, tracking −0.035 to −0.045em, line-height 0.98–1.05; body 400, 17px, 1.55 |
-| Voices and work | Instrument Serif | Project names in scenes, testimonial quotes, comments, tile titles. Prices are grotesk (Superside style), never serif |
+| Voices and work | Instrument Serif | Project names in scenes, tile titles. Arabic testimonials and comments use IBM Plex Sans Arabic 500 (their original language), with an English translation under each. Prices are grotesk (Superside style), never serif |
 | Labels | Inter Tight 500 | 14px mobile / 15px desktop, uppercase, 0.15em, solid colour, no dots, no pills, 16–32px gap to what follows |
 
 The split is the system: **grotesk says what we do, serif carries other
@@ -186,3 +186,21 @@ Can the idea be said in one sentence? Is mobile composed, or just smaller?
 - There is a skip link, a favicon, og tags, and an active state on the nav link for the section in view.
 - No em dash or en dash anywhere visible. No pure #000/#fff. Pressed state is scale(.98).
 - Deliberately kept, against the skills: the brand fonts Inter Tight and Instrument Serif (approved by Kimo), and alternating pine and paper sections (from the Superside reference).
+
+## 13. Testimonials and comments (2026-12-14, real content from Kimo)
+
+- Three client testimonials, quoted exactly in Arabic, each with an English
+  translation marked "Translated from Arabic": الغزالي (Porta Espresso Bar),
+  حمزة (RoboGeex), جيسر (Jias Print). Name in Arabic as the client wrote it,
+  company in English. No transliterated names.
+- Layout: 3 columns at 900px and up, centred, each with an arch (Kimo's
+  "قالوا عنا" series shape) showing that client's own ad; scroll-snap carousel
+  below 900px. RoboGeex has a plain gold quote-mark arch: its ad shows an
+  unveiled cartoon girl and cannot be shown.
+- Kimo's testimonial videos are text-on-card animations, so the site uses the
+  real text instead (readable, translatable, indexable).
+- "From the comments": 11 real comments on our motion graphics, right-to-left
+  columns, gold right rule, translation and handle under each. They are not
+  attached to any one project.
+- Porta Espresso Bar is a client (owner testimonial). Only a watermarked
+  PREVIEW cut of its ad exists; replace with the final file before launch.
