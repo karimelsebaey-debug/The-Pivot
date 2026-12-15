@@ -105,16 +105,46 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* ── Custom scrollbar ────────────────────── */
-::-webkit-scrollbar          { width: 4px; }
-::-webkit-scrollbar-track    { background: transparent; }
-::-webkit-scrollbar-thumb    {
-  background: #0A211F;
-  border-radius: 999px;
-  opacity: 0.5;
+/* ── Scrollbar ────────────────────────────
+   Touch and fallback: the browser's own bar, in brand colours that show on dark and light pages.
+   Mouse: ScrollRail draws its own gold bar (html.has-rail hides the browser's). */
+html { scrollbar-width: thin; scrollbar-color: rgba(168, 136, 90, 0.7) transparent; }
+html.has-rail { scrollbar-width: none; }
+html.has-rail::-webkit-scrollbar { display: none; }
+html.rail-dragging, html.rail-dragging * { user-select: none !important; cursor: grabbing !important; }
+
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  z-index: 9000;
+  cursor: pointer;
 }
-::-webkit-scrollbar-thumb:hover { background: #A8885A; }
-html { scrollbar-width: thin; scrollbar-color: #0A211F transparent; }
+.scroll-rail[hidden], .scroll-rail.is-off { display: none; }
+.scroll-rail-thumb {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 5px;
+  border-radius: 999px;
+  background: #EAB840;
+  box-shadow: 0 0 0 1px rgba(10, 33, 31, 0.35);
+  opacity: 0.45;
+  cursor: grab;
+  transition: width 0.18s ease, right 0.18s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+.scroll-rail.is-moving .scroll-rail-thumb { opacity: 0.8; }
+.scroll-rail.is-near .scroll-rail-thumb {
+  width: 9px;
+  right: 3px;
+  opacity: 1;
+  box-shadow: 0 0 0 1px rgba(10, 33, 31, 0.4), 0 0 14px rgba(234, 184, 64, 0.55);
+}
+.scroll-rail.is-drag .scroll-rail-thumb { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { .scroll-rail-thumb { transition: none; } }
 
 /* ─────────────────────────────────────────
    KEYFRAMES — sourced from superside.com

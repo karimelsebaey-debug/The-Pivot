@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Instrument_Serif, Inter_Tight, DM_Mono, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { LenisProvider } from '@/lib/lenis'
 import { PageTransition } from '@/components/ui/PageTransition'
+import { ScrollRail } from '@/components/ui/ScrollRail'
 import './globals.css'
 
 const instrumentSerif = Instrument_Serif({
@@ -90,6 +91,7 @@ export default function RootLayout({
         />
         <LenisProvider>
           <PageTransition>{children}</PageTransition>
+          <ScrollRail />
         </LenisProvider>
       </body>
     </html>
