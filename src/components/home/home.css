@@ -450,3 +450,69 @@ html:has(.pv){scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 .pv.pw h1{font-size:clamp(36px,5.2vw,76px)}
 .pv.pw .head h1{max-width:16ch}
 .pv.pw .work-head{padding-top:calc(var(--header-height,80px) + clamp(48px,6vw,96px))}
+
+/* ---------- homepage plan, 2026-12-15 (Superside order) ---------- */
+/* client strip: names as text until the logo files arrive */
+.pv .logos{border-top:1px solid var(--line-d)}
+.pv .logos-in{display:flex;align-items:center;justify-content:space-between;gap:20px 56px;flex-wrap:wrap;padding-block:clamp(28px,3vw,44px)}
+.pv .logos .label{color:var(--mist)}
+.pv .logos ul{display:flex;flex-wrap:wrap;gap:12px clamp(32px,5vw,88px);list-style:none;margin:0;padding:0}
+.pv .logos li{font:500 clamp(20px,1.9vw,28px)/1.1 var(--sans);letter-spacing:-.025em;color:var(--paper)}
+
+/* the challenge */
+.pv .challenge{border-top:1px solid var(--line-d)}
+.pv .ch-in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px clamp(28px,4vw,64px);align-items:start}
+.pv .challenge .label{color:var(--beige);padding-top:.9em}
+.pv .challenge h2{font-size:clamp(44px,6.6vw,108px);line-height:.98;max-width:13ch}
+.pv .challenge .lede{margin-top:clamp(28px,3vw,44px);color:var(--mist);max-width:36em}
+@media(max-width:899px){.pv .ch-in{grid-template-columns:minmax(0,1fr)}.pv .challenge .label{padding-top:0}}
+
+/* work: link to the full work page */
+.pv .pill-paper{display:inline-flex;background:var(--paper);color:var(--pine)}
+.pv .pill-paper:hover{background:#fff}
+
+/* what we need / billed separately, now on the pricing page */
+.pv .needs.on-light h3{color:var(--pine)}
+.pv .needs.on-light li{color:var(--soft);border-top-color:var(--line-l)}
+
+/* why one team: comparison */
+.pv .cmp-scroll{overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:thin}
+.pv .cmp{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.4}
+.pv .cmp th,.pv .cmp td{padding:20px clamp(14px,1.6vw,24px);text-align:left;vertical-align:top;border-top:1px solid var(--line-l)}
+.pv .cmp thead th,.pv .cmp thead td{border-top:0;padding-top:24px;font-weight:600;font-size:18px;color:var(--pine)}
+.pv .cmp tbody th{width:38%;font-weight:500;color:var(--pine);padding-left:0}
+.pv .cmp td{color:var(--soft)}
+.pv .cmp .us{background:var(--pine);color:var(--paper);font-weight:600;border-top-color:var(--line-d)}
+.pv .cmp thead .us{border-radius:16px 16px 0 0;color:var(--gold)}
+.pv .cmp tbody tr:last-child .us{border-radius:0 0 16px 16px;padding-bottom:28px}
+@media(max-width:767px){.pv .cmp tbody th{position:sticky;left:calc(var(--gut)*-1);background:var(--paper);width:auto;min-width:200px}}
+
+/* final call to action, in place of the long form */
+.pv .cta{background:var(--gold);color:var(--pine)}
+.pv .cta-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(36px,6vw,110px);align-items:end}
+.pv .cta h2{font-size:clamp(48px,7vw,116px);line-height:.96;max-width:11ch}
+.pv .cta .lede{color:var(--pine);max-width:30em}
+.pv .cta-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pv .cta-btns .pill{display:inline-flex}
+.pv .cta .pill-line:hover{background:var(--pine);color:var(--gold)}
+.pv .cta-direct{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
+.pv .cta-direct li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid rgba(10,33,31,.22)}
+.pv .cta-direct span{font-size:15px;color:var(--soft)}
+.pv .cta-direct a{color:var(--pine);font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums}
+.pv .cta-direct a:hover{text-decoration:underline;text-underline-offset:3px}
+.pv .cta :focus-visible{outline-color:var(--pine)}
+@media(max-width:899px){.pv .cta-in{grid-template-columns:minmax(0,1fr)}}
+/* phones: each comparison row becomes a short card instead of a sideways-scrolling table */
+@media(max-width:767px){
+  .pv .cmp-scroll{overflow:visible;margin-inline:0;padding-inline:0}
+  .pv .cmp,.pv .cmp tbody,.pv .cmp tr,.pv .cmp th,.pv .cmp td{display:block;min-width:0;width:auto}
+  .pv .cmp thead{display:none}
+  .pv .cmp tr{padding:20px 0;border-top:1px solid var(--line-l)}
+  .pv .cmp tbody th{position:static;padding:0 0 12px;border:0;background:none;min-width:0;font-size:18px}
+  .pv .cmp td{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border:0;font-size:16px}
+  .pv .cmp td::before{content:attr(data-l);color:var(--soft);font-weight:400;text-align:left;flex:0 1 auto}
+  .pv .cmp td.us{padding:10px 14px;border-radius:10px;margin-bottom:4px}
+  .pv .cmp td.us::before{color:var(--gold)}
+  .pv .cmp tbody tr:last-child .us{border-radius:10px;padding-bottom:10px}
+  .pv .cmp td:not(.us){padding-inline:14px;text-align:right}
+}

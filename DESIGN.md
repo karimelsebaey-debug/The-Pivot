@@ -230,3 +230,7 @@ motion nothing is registered and the finished layout shows.
 - Prototype only: a gold bar tells a reviewer whose device has animations off
   that the motion is paused, with a "Show the motion" button (stored in
   localStorage). The real site keeps respecting reduced motion.
+
+## 15. Homepage order (2026-12-15, Kimo approved, following Superside's homepage)
+
+No prices and no form on the homepage. Order: hero, client strip (Porta Espresso Bar, Jias Print, RoboGeex; names as text until the logo files arrive), The challenge (pine, big statement), services, work (three films plus "See all work" to /selected-work), client testimonials, the four steps, "Why brands work with one team" comparison (The Pivot / a freelancer / an in-house designer; no numbers; rows become short cards on phones), a gold call-to-action band (Contact Us and WhatsApp), then the site footer. "What we need from you" and "Billed separately" moved to /pricing. The gold band is the one loud moment on the page; keep other sections pine or paper.

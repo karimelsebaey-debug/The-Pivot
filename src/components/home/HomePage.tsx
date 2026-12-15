@@ -20,11 +20,18 @@ const drop = (html: string, from: string, to: string) => {
   return html.slice(0, a) + html.slice(b + to.length)
 }
 const PAGE_MARKUP = drop(drop(drop(HOME_MARKUP, '<header class="nav"', '</header>'), '<nav class="sheet"', '</nav>'), '<footer class="site">', '</footer>')
-/* prices have their own page (/pricing); the homepage leaves the pricing section out */
-const HOME_PAGE_MARKUP = drop(PAGE_MARKUP, '<section class="sec on-paper" id="pricing"', '</section>')
+/* prices have their own page (/pricing); the homepage leaves the pricing section out.
+   The homepage shows three films and links to /selected-work for the rest (two more films, the websites and the UGC ads). */
+const HOME_PAGE_MARKUP = [
+  ['<section class="sec on-paper" id="pricing"', '</section>'],
+  ['<button class="fp tall" data-open="aurelia-film"', '</button>'],
+  ['<button class="fp tall" data-open="seiko"', '</button>'],
+  ['<article class="scene on-paper">', '</article>'],
+  ['<article class="scene on-paper ugc">', '</article>'],
+].reduce((html, [a, b]) => drop(html, a, b), PAGE_MARKUP)
 const WORK_MARKUP =
   '<main id="main">' +
-  cut('<section id="work"', '</section>').replace('<h2 id="work-h"><em>Selected</em> work</h2>', '<h1 id="work-h"><em>Selected</em> work</h1>') +
+  drop(cut('<section id="work"', '</section>'), '<div class="wrap more">', '</div>').replace('<h2 id="work-h"><em>Selected</em> work</h2>', '<h1 id="work-h"><em>Selected</em> work</h1>') +
   cut('<section class="sec on-paper" id="clients"', '</section>') +
   '</main>' +
   cut('<dialog id="viewer"', '</dialog>')
