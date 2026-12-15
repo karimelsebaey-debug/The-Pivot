@@ -74,7 +74,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     accent: '#A8885A',
     bg: '#0A211F',
     heroImage: '/images/categories/specialized-production-hero.jpg',
-    mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/specialized-production.jpg`,
+    mobileHeroImage: '/images/hijab/m10_specialized-production.jpg',
     mobileObjectPosition: '70% 35%',
     items: [
       {
@@ -140,13 +140,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         images: [
           { src: img('email-creation', 'Email%20performance%20optimization.jpg'), label: 'Email Performance Optimization' },
           { src: img('email-creation', 'Growth%20and%20lifecycle%20flows.jpg'), label: 'Growth & Lifecycle Flows' },
-          { src: img('email-creation', 'Modular%20templates.jpg'), label: 'Modular Templates' },
+          { src: '/images/hijab/s11_email_modular.jpg', label: 'Modular Templates' },
         ],
         mediaItems: [
           { src: vid('email-creation', 'CRM-native%20development.mp4'),              label: 'CRM-Native Development',         type: 'video', aspectRatio: '3/4' },
           { src: img('email-creation', 'Email%20performance%20optimization.jpg'),    label: 'Email Performance Optimization', type: 'image', aspectRatio: '3/4' },
           { src: img('email-creation', 'Growth%20and%20lifecycle%20flows.jpg'),      label: 'Growth & Lifecycle Flows',       type: 'image', aspectRatio: '3/4' },
-          { src: img('email-creation', 'Modular%20templates.jpg'),                   label: 'Modular Templates',              type: 'image', aspectRatio: '3/4' },
+          { src: '/images/hijab/s11_email_modular.jpg',                   label: 'Modular Templates',              type: 'image', aspectRatio: '3/4' },
         ],
         gridRows: [
           { count: 4, cardAspectRatio: '3/4' },
@@ -208,8 +208,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         categorySlug: 'specialized-production',
         accent: '#A8885A',
         bg: '#0A211F',
-        heroImage: img('copywriting', 'main%20page.jpg'),
-        mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/copywriting.jpg`,
+        heroImage: '/images/hijab/s01_copywriting_main.jpg',
+        mobileHeroImage: '/images/hijab/m01_copywriting.jpg',
         mobileObjectPosition: '70% 35%',
         videos: [],
         images: [
@@ -255,12 +255,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         images: [
           { src: img('design-systems', 'Design%20system%20audit.jpg'), label: 'Design System Audit' },
           { src: img('design-systems', 'Design%20system%20creation.jpg'), label: 'Design System Creation' },
-          { src: img('design-systems', 'System%20maintenance.jpg'), label: 'System Maintenance' },
+          { src: '/images/hijab/s13_designsystems_maintenance.jpg', label: 'System Maintenance' },
         ],
         mediaItems: [
           { src: img('design-systems', 'Design%20system%20audit.jpg'),    label: 'Design System Audit',    type: 'image', aspectRatio: '1/1', objectPosition: 'center center' },
           { src: img('design-systems', 'Design%20system%20creation.jpg'), label: 'Design System Creation', type: 'image', aspectRatio: '3/4' },
-          { src: img('design-systems', 'System%20maintenance.jpg'),       label: 'System Maintenance',     type: 'image', aspectRatio: '3/4' },
+          { src: '/images/hijab/s13_designsystems_maintenance.jpg',       label: 'System Maintenance',     type: 'image', aspectRatio: '3/4' },
         ],
         gridRows: [
           { count: 3, cardAspectRatio: '1/1', columns: '4fr 3fr 3fr' },
@@ -314,8 +314,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         categorySlug: 'specialized-production',
         accent: '#A8885A',
         bg: '#0A211F',
-        heroImage: img('video-production', 'Main%20Page.jpg'),
-        mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/video-production.jpg`,
+        heroImage: '/images/hijab/s05_video_main.jpg',
+        mobileHeroImage: '/images/hijab/m04_video.jpg',
         mobileObjectPosition: '60% 50%',
         videos: [
           { src: vid('video-production', 'AI-Enhanced%20video%20creation.mp4'), label: 'AI-Enhanced Video Creation' },
@@ -349,7 +349,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     accent: '#0A211F',
     bg: '#DADECF',
     heroImage: '/images/categories/creative-design-hero.jpg',
-    mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/creative-design.jpg`,
+    mobileHeroImage: '/images/hijab/m09_creative-design.jpg',
     mobileObjectPosition: '65% 45%',
     items: [
       {
@@ -402,8 +402,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         categorySlug: 'creative-design',
         accent: '#0A211F',
         bg: '#DADECF',
-        heroImage: img('social-media-creative', 'Main%20Page.jpg'),
-        mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/social-media-creative.jpg`,
+        heroImage: '/images/hijab/s04_social_main.jpg',
+        mobileHeroImage: '/images/hijab/m03_social.jpg',
         mobileObjectPosition: '65% 40%',
         videos: [
           { src: vid('social-media-creative', 'Organic%20social%20content.mp4'), label: 'Organic Social Content' },
@@ -480,8 +480,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         categorySlug: 'creative-design',
         accent: '#0A211F',
         bg: '#DADECF',
-        heroImage: img('illustration-design', 'Main%20Page.jpg'),
-        mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/illustration-design.jpg`,
+        heroImage: '/images/hijab/s06_illustration_main.jpg',
+        mobileHeroImage: '/images/hijab/m05_illustration.jpg',
         mobileObjectPosition: '70% 45%',
         videos: [],
         images: [
@@ -593,7 +593,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/packaging-merchandise-design.jpg`,
         videos: [],
         images: [
-          { src: img('packaging-merchandise-design', 'Apparel%20design.jpg'), label: 'Apparel Design' },
+          { src: '/images/hijab/s12_packaging_apparel.jpg', label: 'Apparel Design' },
           { src: img('packaging-merchandise-design', 'Corporate%20gifting.jpg'), label: 'Corporate Gifting' },
           { src: img('packaging-merchandise-design', 'Custom%20kits.jpg'), label: 'Custom Kits' },
           { src: img('packaging-merchandise-design', 'Packaging%20design.jpg'), label: 'Packaging Design' },
@@ -601,7 +601,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
           { src: img('packaging-merchandise-design', 'Event%20collateral.jpg'), label: 'Event Collateral' },
         ],
         mediaItems: [
-          { src: img('packaging-merchandise-design', 'Apparel%20design.jpg'),       label: 'Apparel Design',       type: 'image', aspectRatio: '4/3' },
+          { src: '/images/hijab/s12_packaging_apparel.jpg',       label: 'Apparel Design',       type: 'image', aspectRatio: '4/3' },
           { src: img('packaging-merchandise-design', 'Corporate%20gifting.jpg'),    label: 'Corporate Gifting',    type: 'image', aspectRatio: '3/4' },
           { src: img('packaging-merchandise-design', 'Custom%20kits.jpg'),          label: 'Custom Kits',          type: 'image', aspectRatio: '3/4' },
           { src: img('packaging-merchandise-design', 'Merchandising%20design.jpg'), label: 'Merchandising Design', type: 'image', aspectRatio: '3/4' },
@@ -635,8 +635,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         categorySlug: 'creative-design',
         accent: '#0A211F',
         bg: '#DADECF',
-        heroImage: img('campaign-strategy', 'main%20Page.jpg'),
-        mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/campaign-strategy.jpg`,
+        heroImage: '/images/hijab/s02_campaign_main.jpg',
+        mobileHeroImage: '/images/hijab/m02_campaign.jpg',
         mobileObjectPosition: '80% 35%',
         videos: [
           { src: vid('campaign-strategy', 'Campaign%20concepts.mp4'), label: 'Campaign Concepts' },
@@ -645,13 +645,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         ],
         images: [
           { src: img('campaign-strategy', 'Ad%20copywriting.jpg'), label: 'Ad Copywriting' },
-          { src: img('campaign-strategy', 'Creative%20strategy.jpg'), label: 'Creative Strategy' },
+          { src: '/images/hijab/s03_campaign_creative-strategy.jpg', label: 'Creative Strategy' },
           { src: img('campaign-strategy', 'Storyboarding.jpg'), label: 'Storyboarding' },
         ],
         mediaItems: [
           { src: img('campaign-strategy', 'Ad%20copywriting.jpg'),               label: 'Ad Copywriting',           type: 'image', aspectRatio: '3/4' },
           { src: vid('campaign-strategy', 'Campaign%20concepts.mp4'),            label: 'Campaign Concepts',        type: 'video', aspectRatio: '3/4' },
-          { src: img('campaign-strategy', 'Creative%20strategy.jpg'),            label: 'Creative Strategy',        type: 'image', aspectRatio: '3/4' },
+          { src: '/images/hijab/s03_campaign_creative-strategy.jpg',            label: 'Creative Strategy',        type: 'image', aspectRatio: '3/4' },
           { src: vid('campaign-strategy', 'Graphic%20design%20concepts.mp4'),    label: 'Graphic Design Concepts',  type: 'video', aspectRatio: '4/3' },
           { src: img('campaign-strategy', 'Storyboarding.jpg'),                  label: 'Storyboarding',            type: 'image', aspectRatio: '3/4' },
         ],
@@ -674,7 +674,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     accent: '#A8885A',
     bg: '#0A211F',
     heroImage: '/images/categories/ai-services-hero.jpg',
-    mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/ai-services.jpg`,
+    mobileHeroImage: '/images/hijab/m08_ai-services.jpg',
     mobileObjectPosition: '72% 30%',
     items: [
       {
@@ -747,7 +747,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         mobileObjectPosition: '65% 45%',
         videos: [],
         images: [
-          { src: img('automation', 'AI-enhanced%20automation.jpg'), label: 'AI-Enhanced Automation' },
+          { src: '/images/hijab/s10_automation_ai.jpg', label: 'AI-Enhanced Automation' },
           { src: img('automation', 'Email%20templates.jpg'), label: 'Email Templates' },
           { src: img('automation', 'Motion%20and%20video%20automation.jpg'), label: 'Motion & Video Automation' },
           { src: img('automation', 'Print%20automation.jpg'), label: 'Print Automation' },
@@ -755,7 +755,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
           { src: img('automation', 'Web%20templates.jpg'), label: 'Web Templates' },
         ],
         mediaItems: [
-          { src: img('automation', 'AI-enhanced%20automation.jpg'),        label: 'AI-Enhanced Automation',    type: 'image', aspectRatio: '4/3' },
+          { src: '/images/hijab/s10_automation_ai.jpg',        label: 'AI-Enhanced Automation',    type: 'image', aspectRatio: '4/3' },
           { src: img('automation', 'Email%20templates.jpg'),               label: 'Email Templates',            type: 'image', aspectRatio: '2/3' },
           { src: img('automation', 'Web%20templates.jpg'),                 label: 'Web Templates',              type: 'image', aspectRatio: '2/3' },
           { src: img('automation', 'Motion%20and%20video%20automation.jpg'), label: 'Motion & Video Automation', type: 'image', aspectRatio: '3/4' },
@@ -798,7 +798,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         categorySlug: 'consultant',
         accent: '#0A211F',
         bg: '#DADECF',
-        heroImage: img('finance-expert', 'Main%20Page.jpg'),
+        heroImage: '/images/hijab/s07_finance_main.jpg',
         mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/finance-expert.jpg`,
         mobileObjectPosition: '60% 38%',
         videos: [],
@@ -832,18 +832,18 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         categorySlug: 'consultant',
         accent: '#0A211F',
         bg: '#DADECF',
-        heroImage: img('business-strategist', 'Main%20Page.jpg'),
-        mobileHeroImage: `${CDN}/image/upload/q_auto,f_auto/the-pivot/mobile/business-strategist.jpg`,
+        heroImage: '/images/hijab/s08_business_main.jpg',
+        mobileHeroImage: '/images/hijab/m07_business.jpg',
         mobileObjectPosition: '55% 40%',
         videos: [],
         images: [
           { src: img('business-strategist', 'Cost%20Optimization.jpg'), label: 'Cost Optimization' },
-          { src: img('business-strategist', 'Growth%20Strategy.jpg'), label: 'Growth Strategy' },
+          { src: '/images/hijab/s09_business_growth.jpg', label: 'Growth Strategy' },
           { src: img('business-strategist', 'Investment%20Readiness.jpg'), label: 'Investment Readiness' },
         ],
         mediaItems: [
           { src: img('business-strategist', 'Cost%20Optimization.jpg'),     label: 'Cost Optimization',     type: 'image', aspectRatio: '3/4' },
-          { src: img('business-strategist', 'Growth%20Strategy.jpg'),       label: 'Growth Strategy',       type: 'image', aspectRatio: '1/1' },
+          { src: '/images/hijab/s09_business_growth.jpg',       label: 'Growth Strategy',       type: 'image', aspectRatio: '1/1' },
           { src: img('business-strategist', 'Investment%20Readiness.jpg'),  label: 'Investment Readiness',  type: 'image', aspectRatio: '3/4' },
         ],
         gridRows: [
