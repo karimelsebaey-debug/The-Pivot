@@ -20,6 +20,8 @@ const drop = (html: string, from: string, to: string) => {
   return html.slice(0, a) + html.slice(b + to.length)
 }
 const PAGE_MARKUP = drop(drop(drop(HOME_MARKUP, '<header class="nav"', '</header>'), '<nav class="sheet"', '</nav>'), '<footer class="site">', '</footer>')
+/* prices have their own page (/pricing); the homepage leaves the pricing section out */
+const HOME_PAGE_MARKUP = drop(PAGE_MARKUP, '<section class="sec on-paper" id="pricing"', '</section>')
 const WORK_MARKUP =
   '<main id="main">' +
   cut('<section id="work"', '</section>').replace('<h2 id="work-h"><em>Selected</em> work</h2>', '<h1 id="work-h"><em>Selected</em> work</h1>') +
@@ -40,7 +42,7 @@ export function HomePage({ mode = 'home' }: { mode?: HomeMode }) {
     <div
       ref={ref}
       className={mode === 'pricing' ? 'pv pp' : mode === 'work' ? 'pv pw' : 'pv'}
-      dangerouslySetInnerHTML={{ __html: mode === 'work' ? WORK_MARKUP : PAGE_MARKUP }}
+      dangerouslySetInnerHTML={{ __html: mode === 'work' ? WORK_MARKUP : mode === 'home' ? HOME_PAGE_MARKUP : PAGE_MARKUP }}
     />
   )
 }
