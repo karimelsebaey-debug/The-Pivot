@@ -348,6 +348,21 @@ export function initHome(root: HTMLElement, mode: HomeMode): () => void {
         gsap.to($('.hero-copy'), { x: -80, opacity: 0.15, ease: 'none', scrollTrigger: out })
         cols.forEach((c, i) => gsap.to(c, { yPercent: [-14, 10, -22][i], ease: 'none', scrollTrigger: out }))
       }
+      /* client names rise in one after another */
+      const logos = root.querySelectorAll('.logos li')
+      if (logos.length)
+        gsap.from(logos, { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: $('.logos'), start: 'top 92%' } })
+      /* the challenge: the headline starts dim and lights up word by word with the scroll, then the paragraph follows */
+      const ch = $('#ch-h')
+      if (ch) {
+        if (!ch.querySelector('.cw'))
+          ch.innerHTML = [...ch.childNodes]
+            .flatMap((n) => (n.textContent ?? '').split(/\s+/).filter(Boolean).map((w) => (n.nodeName === 'EM' ? `<em class="cw">${esc(w)}</em>` : `<span class="cw">${esc(w)}</span>`)))
+            .join(' ')
+        gsap.fromTo(ch.querySelectorAll('.cw'), { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: ch, start: 'top 82%', end: wide ? 'bottom 42%' : 'bottom 55%', scrub: 0.6 } })
+        gsap.from($('.challenge .label'), { y: 16, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: ch, start: 'top 85%' } })
+        gsap.from($('.challenge .lede'), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: ch, start: 'bottom 60%' } })
+      }
       /* films tilt in from below, lie flat at the centre, tilt out above; the title shows while flat */
       $$('.fp').forEach((fp) => {
         const card = fp.querySelector('.fp-in')
