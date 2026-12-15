@@ -114,36 +114,32 @@ export const TIERS: Record<'identity' | 'rebrand' | 'social', TierGroup> = {
   },
 }
 
-export const WEB: { h: string; tag?: string; p: string; o: [string, number, number][]; l?: string[] }[] = [
-  { h: 'Landing page', p: 'One simple, focused page for a product or offer, on every device.', o: [['Landing page', 14, 14], ['Landing page and copywriting', 19, 19]] },
-  { h: 'Company website', p: 'A multi-page site that presents your brand and services on every device.', o: [['From', 14, 14]], l: ['Home, about, services and contact pages', 'Your brand throughout', 'Agreed revision rounds'] },
-  { h: 'Website care', p: 'Updates, maintenance and backups. Hosting and domain stay on your account.', o: [['Per month', 4, 4]] },
-  { h: 'YouTube kit', tag: 'Most requested', p: 'Thumbnails that get clicks, a channel cover, an intro and an outro.', o: [['Thumbnail', 9, 9], ['Channel cover', 11, 11], ['Intro and outro', 9, 9], ['Full kit', 29, 29]] },
+export const WEB: { h: string; tag?: string; p: string; from: number; per?: string; l?: string[] }[] = [
+  { h: 'Landing page', p: 'One simple, focused page for a product or offer, on every device. We can write the copy too.', from: 14 },
+  { h: 'Company website', p: 'A multi-page site that presents your brand and services on every device.', from: 14, l: ['Home, about, services and contact pages', 'Your brand throughout', 'Agreed revision rounds'] },
+  { h: 'Website care', p: 'Updates, maintenance and backups. Hosting and domain stay on your account.', from: 4, per: '/mo' },
+  { h: 'YouTube kit', tag: 'Most requested', p: 'Thumbnails that get clicks, a channel cover, an intro and an outro.', from: 9 },
 ]
 
 export const IDX: [string, string, number][] = [
   ['Logo animation', 'Up to 10 seconds', 9],
-  ['Social media designs', '1 design, or 10 for $36', 4],
-  ['AI product photos', '5 photos; 10 for $35 or 20 for $60', 20],
-  ['Print and packaging', '1 design; 3 for $35, or 6 with a 3D preview for $65', 14],
-  ['Ad concept and script', '3 directions and a script; a full month’s campaign plan for $90', 24],
-  ['Ad testing pack', '3 versions; 6 for $48 or 10 for $72', 27],
-  ['Copywriting', 'Ad copy in 3 versions; 10 captions or a website page for $12', 9],
-  ['Voice-over', 'Arabic dialects or other languages, up to 30 seconds; 60 seconds for $9', 4],
-  ['Monthly reels', '4 reels a month; 8 for $65 or 12 for $87', 36],
-  ['30-day content plan', 'One platform, or two for $14', 9],
+  ['Social media designs', 'One design or a monthly set', 4],
+  ['AI product photos', 'Sets of 5, 10 or 20 photos', 20],
+  ['Print and packaging', 'One design or a set, with an optional 3D preview', 14],
+  ['Ad concept and script', '3 directions and a script, up to a full month’s campaign plan', 24],
+  ['Ad testing pack', '3, 6 or 10 versions of one ad', 27],
+  ['Copywriting', 'Ad copy in 3 versions, captions or a website page', 9],
+  ['Voice-over', 'Arabic dialects or other languages, from 30 seconds', 4],
+  ['Monthly reels', '4, 8 or 12 reels a month', 36],
+  ['30-day content plan', 'For one platform or two', 9],
   ['Video editing', 'Reels and shorts up to videos of 3 minutes, priced by length', 9],
   ['Brand book', 'How to use your logo, colours and type', 49],
-  ['Company profile', 'Up to 10 pages, or 20 for $40', 24],
+  ['Company profile', 'Up to 10 or 20 pages', 24],
 ]
 
 export const TABS: [string, string][] = [['ads', 'Ads'], ['identity', 'Brand identity'], ['rebrand', 'Rebranding'], ['social', 'Social media'], ['web', 'Websites']]
 
-/** homepage Ads tab: [ADS index, line, is top card, title] */
-export const AD_CARDS: [number, string, 0 | 1, string][] = [
-  [4, 'An AI presenter shows your product the way a real customer would.', 0, 'UGC ad'],
-  [0, 'Animated graphics and type that get your idea across clearly.', 0, 'Motion graphics ad'],
-  [7, 'Cinematic, high-end production at the level of global brands.', 1, 'Premium ad'],
-]
+/** Ads tab order: most requested first, Premium last (shown as the dark card) */
+export const AD_ORDER = [4, 0, 6, 5, 3, 2, 1, 7]
 
 export const WHATSAPP = 'https://wa.me/201107421749'

@@ -1,5 +1,5 @@
 import { gsap, ScrollTrigger } from '@/lib/gsap'
-import { M, COLS, H, UGC, SERVICES, DURATIONS, ADS, TIERS, WEB, IDX, TABS, AD_CARDS, WHATSAPP, type TierGroup } from './data'
+import { M, COLS, H, UGC, SERVICES, DURATIONS, ADS, TIERS, WEB, IDX, TABS, AD_ORDER, WHATSAPP, type TierGroup } from './data'
 
 /*
  * Behaviour of the homepage, ported from the approved prototype:
@@ -22,36 +22,23 @@ const tile = (id: string, dup?: boolean) =>
 const usd = (n: number) => `$${n}`
 
 const CUSTOM = `<div class="pcard custom"><h4>Whole campaign</h4><p class="for">Several services, one price, agreed before we start.</p><div class="price"></div><ul><li>Ads, motion, identity, social and web from one team</li><li>One written quote that lists every file you get</li><li>Half on approval, half before the final files</li><li>Usage rights pass to you once paid in full</li></ul><div class="go"><a class="pill" href="${WHATSAPP}">Let’s talk</a></div></div>`
-const CUSTOM_ROW = CUSTOM.replace('<div class="price"></div><ul>', '<ul>').replace('</ul><div class="go">', '</ul><div></div><div class="go">')
 const WIDE = `<div class="pwide"><div><h4>Need more than one service?</h4><p>Tell us the whole job and we send one written price for it, with every file listed, before any work starts.</p></div><a class="pill" href="${WHATSAPP}">Let’s talk</a></div>`
 
-const adsCards = () =>
-  `<p class="pnote"><b>Every ad includes</b> the concept and script, a storyboard, production and editing, and agreed revision rounds.</p><div class="pcards sub">${AD_CARDS.map(([i, f, top, ttl]) => {
-    const r = ADS[i]
-    return `<div class="pcard${top ? ' top' : ''}"><h4>${esc(ttl)}${i === 4 ? '<span class="tag">Most requested</span>' : ''}</h4><p class="for">${esc(f)}</p><div class="opts">${r.p
-      .slice(0, 4)
-      .map((c, j) => (c ? `<div class="opt"><span>${DURATIONS[j]}</span><span><b>${usd(c[1])}</b></span></div>` : ''))
-      .join('')}</div><div></div><div class="go"><a class="pill" href="#contact" data-pick="Ads">${top ? 'Talk to our team' : 'Request a quote'}</a></div></div>`
-  }).join('')}${CUSTOM_ROW}</div>`
+/* each card shows one starting price only; the full price comes in the written quote */
+const fromPrice = (n: number, per = '') => `<div class="price"><div class="amt"><small>From</small><b>${usd(n)}</b><span>${per}</span></div></div>`
 
-const adsTable = () =>
-  `<p class="pnote"><b>Every ad includes</b> the concept and script, a storyboard, production and editing, and agreed revision rounds. Pick the type and the length.</p>
-    <div class="ads-wrap"><table class="ads"><thead><tr><th>Type of ad</th>${DURATIONS.map((d) => `<th>${d}</th>`).join('')}</tr></thead><tbody>${ADS.map(
-      (r) =>
-        `<tr><td><div class="t">${esc(r.t)}${r.hot ? '<em>Most requested</em>' : ''}</div><div class="d">${esc(r.d)}</div></td>${r.p
-          .map(
-            (c, j) =>
-              `<td data-l="${DURATIONS[j].replace('Each extra min', '+1 min')}">${c ? `<b>${j === 4 ? '+' : ''}${usd(c[1])}</b>` : '<span class="na">From 30s</span>'}</td>`,
-          )
-          .join('')}</tr>`,
-    ).join('')}</tbody></table></div>${WIDE}`
+const adsCards = () =>
+  `<p class="pnote"><b>Every ad includes</b> the concept and script, a storyboard, production and editing, and agreed revision rounds. Prices start at the shortest length; tell us the length you need and we send a written price.</p><div class="pcards sub">${AD_ORDER.map((i) => {
+    const r = ADS[i]
+    const k = r.p.findIndex(Boolean)
+    const top = i === AD_ORDER[AD_ORDER.length - 1]
+    return `<div class="pcard${top ? ' top' : ''}"><h4>${esc(r.t)}${r.hot ? '<span class="tag">Most requested</span>' : ''}</h4><p class="for">${esc(r.d)}</p>${fromPrice((r.p[k] as [number, number])[1], `for ${DURATIONS[k]}`)}<div></div><div class="go"><a class="pill" href="#contact" data-pick="Ads">${top ? 'Talk to our team' : 'Request a quote'}</a></div></div>`
+  }).join('')}</div>${WIDE}`
 
 const webCards = () =>
   `<p class="pnote"><b>Every website includes</b> a responsive design for all devices, your brand, and agreed revision rounds.</p><div class="pcards sub">${WEB.map(
     (w) =>
-      `<div class="pcard"><h4>${esc(w.h)}${w.tag ? `<span class="tag">${w.tag}</span>` : ''}</h4><p class="for">${esc(w.p)}</p><div class="opts">${w.o
-        .map((o) => `<div class="opt"><span>${esc(o[0])}</span><span><b>${usd(o[2])}</b></span></div>`)
-        .join('')}</div>${w.l ? `<ul>${w.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div></div>'}<div class="go"><a class="pill" href="#contact" data-pick="Website">Request a quote</a></div></div>`,
+      `<div class="pcard"><h4>${esc(w.h)}${w.tag ? `<span class="tag">${w.tag}</span>` : ''}</h4><p class="for">${esc(w.p)}</p>${fromPrice(w.from, w.per ?? '')}${w.l ? `<ul>${w.l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<div></div>'}<div class="go"><a class="pill" href="#contact" data-pick="Website">Request a quote</a></div></div>`,
   ).join('')}</div>${WIDE}`
 
 const tierCards = (g: TierGroup) =>
@@ -130,7 +117,7 @@ export function initHome(root: HTMLElement, mode: HomeMode): () => void {
   const tabs = $('#tabs')
   const panel = $('#panel')
   const renderPanel = (k: string) => {
-    if (k === 'ads') return pricingOnly ? adsTable() : adsCards()
+    if (k === 'ads') return adsCards()
     if (k === 'web') return webCards()
     return tierCards(TIERS[k as keyof typeof TIERS])
   }
