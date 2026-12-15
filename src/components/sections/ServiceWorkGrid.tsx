@@ -12,6 +12,8 @@ type GridItem = {
   aspectRatio?: string
   objectPosition?: string
   description?: string
+  poster?: string
+  credit?: string
 }
 
 function getBentoSpan(index: number, total: number): 1 | 2 | 3 {
@@ -58,6 +60,8 @@ function MediaCard({
       {item.type === 'video' ? (
         <video
           src={item.src}
+          poster={item.poster}
+          aria-label={item.credit ?? item.label}
           autoPlay
           muted
           loop
@@ -72,6 +76,12 @@ function MediaCard({
           className="group-hover:scale-105"
           style={mediaStyle}
         />
+      )}
+
+      {item.credit && !item.description && (
+        <p className="work-credit" style={{ margin: 0 }}>
+          <b>{item.label}</b>{' '}<span style={{ opacity: 0.78 }}>{item.credit}</span>
+        </p>
       )}
 
       {item.description && (

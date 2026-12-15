@@ -5,6 +5,10 @@ export type MediaItem = {
   aspectRatio?: string
   objectPosition?: string
   description?: string
+  /** still shown before a video plays */
+  poster?: string
+  /** which of our projects this is, shown as a small pill on the card */
+  credit?: string
 }
 
 export type ServiceItem = {
@@ -28,6 +32,8 @@ export type ServiceItem = {
   accent: string
   bg: string
   heroImage?: string
+  /** our own work, shown beside the hero text (desktop) or behind it (phones) */
+  heroWork?: MediaItem[]
   heroHeadline?: string
   mobileHeroImage?: string
   mobileObjectPosition?: string
@@ -49,6 +55,7 @@ export type ServiceCategory = {
   accent: string
   bg: string
   heroImage?: string
+  heroWork?: MediaItem[]
   mobileHeroImage?: string
   mobileObjectPosition?: string
   introHeading?: string
@@ -888,6 +895,130 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     ],
   },
 ]
+
+/* ─────────────────────────────────────────
+   OUR WORK on the service pages (Kimo, 15 Dec 2026): every creative service
+   shows our own projects instead of stock images. Media lives in public/home
+   and was frame-checked for the hijab rule. Services not listed here still
+   wait for work samples.
+───────────────────────────────────────── */
+const CREDIT: Record<string, string> = {
+  fikra: 'Fikra, spokesperson ad',
+  'aurelia-film': 'Aurelia Gold, jewellery commercial',
+  crunch916: 'Crunch Box, cut-paper motion',
+  crunch169: 'Crunch Box, cut-paper motion',
+  talkinghead: 'Talking-head ad with Arabic captions',
+  seiko: 'Dive watch, product film',
+  villa: 'Sea-view villa, kinetic type ad',
+  selfie: 'First bite, UGC selfie',
+  'rahhal-film': 'Rahhal, cinematic car ad',
+  'porta-film': 'Porta Espresso Bar, client project',
+  'riwaq-social': 'Riwaq, social posts in motion',
+  overdose: 'Overdose, burger commercial',
+  niroufo: 'Niroufo, UGC product demo',
+  lipbalm: 'Lip balm, UGC review',
+  robogeex: 'RoboGeex, client project',
+  jias: 'Jias Print, client project',
+  nona: 'Since 1975, jewellery film concept',
+  website: 'Landing page, shown as it scrolls',
+  saas: 'Saas Pro, landing page',
+  website2: 'Saas Pro, page sections',
+  billboard: 'Out-of-home spot for an app launch',
+  dataviz: 'Data in motion, campaign report',
+  gourmet: 'Burger close-up, food ad',
+  sneakers: 'Custom sneakers, product ad',
+  card3d: 'Card in 3D, product motion',
+  interior: 'Interior visual, AI render',
+  riwaq: 'Riwaq, coffee rebrand',
+  aurelia: 'Aurelia Gold, launch poster',
+  porta: 'Porta Espresso Bar, client project',
+  character: 'Character design for an animated ad',
+  aurel: 'Aurel, watch poster',
+}
+const LOOPS = new Set(['fikra', 'aurelia-film', 'crunch916', 'crunch169', 'talkinghead', 'seiko', 'villa', 'selfie', 'rahhal-film', 'porta-film', 'riwaq-social', 'overdose', 'niroufo', 'lipbalm', 'robogeex', 'jias', 'nona'])
+const STILLS = new Set(['riwaq', 'aurelia', 'porta', 'character', 'aurel'])
+
+/** where to crop pieces whose key words sit off-centre */
+const FOCUS: Record<string, string> = { saas: 'left center', website2: 'left top' }
+
+const work = (id: string, label: string, aspectRatio = '9/14'): MediaItem => {
+  const credit = CREDIT[id]
+  const objectPosition = FOCUS[id] ?? 'center'
+  if (STILLS.has(id)) return { src: `/home/${id}.jpg`, label, type: 'image', aspectRatio, objectPosition, credit }
+  const file = LOOPS.has(id) ? `${id}-loop` : id
+  return { src: `/home/${file}.mp4`, poster: `/home/${file}.jpg`, label, type: 'video', aspectRatio, objectPosition, credit }
+}
+
+type Row = [string, string][]
+const OUR_WORK: Record<string, { hero: string[]; rows: Row[] }> = {
+  // categories
+  'specialized-production': { hero: ['rahhal-film', 'crunch916'], rows: [] },
+  'creative-design': { hero: ['overdose', 'riwaq-social'], rows: [] },
+  'ai-services': { hero: ['selfie', 'talkinghead'], rows: [] },
+  // services
+  'motion-design': { hero: ['crunch916', 'villa'], rows: [
+    [['crunch169', 'Motion Ads']],
+    [['fikra', 'Explainers & How-Tos'], ['riwaq-social', 'Campaign Support'], ['villa', 'Kinetic Type']],
+    [['website', 'Web Animations'], ['dataviz', 'Presentation & Event Motion'], ['robogeex', 'Character Animation']],
+  ] },
+  'web-design': { hero: ['website', 'saas'], rows: [
+    [['website', 'Custom Landing Page Design'], ['saas', 'Product Landing Page'], ['website2', 'Page Sections That Convert']],
+  ] },
+  copywriting: { hero: ['fikra', 'talkinghead'], rows: [
+    [['fikra', 'Ad Scripts'], ['talkinghead', 'Spoken Scripts & Captions'], ['porta-film', 'Paid & Social Ads']],
+    [['riwaq-social', 'Brand Messaging'], ['jias', 'Product Marketing'], ['website', 'Web & Landing Pages']],
+  ] },
+  'video-production': { hero: ['rahhal-film', 'aurelia-film'], rows: [
+    [['nona', 'Full-Service Commercial']],
+    [['rahhal-film', 'Cinematic Ad Film'], ['overdose', 'Product Commercial'], ['porta-film', 'Client Commercial']],
+    [['seiko', 'Product Film'], ['aurelia-film', 'Jewellery Commercial'], ['niroufo', 'UGC Product Demo']],
+  ] },
+  'ad-creative': { hero: ['overdose', 'crunch916'], rows: [
+    [['crunch169', 'Motion Graphics']],
+    [['overdose', 'Product Commercial'], ['selfie', 'UGC Ads'], ['jias', 'Presenter Ads']],
+    [['gourmet', 'Food Ads'], ['sneakers', 'Product Ads'], ['robogeex', 'Illustration & Animation']],
+  ] },
+  'social-media-creative': { hero: ['riwaq-social', 'niroufo'], rows: [
+    [['riwaq-social', 'Organic Social Content'], ['selfie', 'UGC for Reels'], ['lipbalm', 'Creator-Style Reviews']],
+    [['niroufo', 'Product Demos'], ['talkinghead', 'Talking-Head Reels'], ['porta-film', 'Paid Social Ads']],
+  ] },
+  'illustration-design': { hero: ['robogeex', 'crunch916'], rows: [
+    [['robogeex', 'Character Animation'], ['crunch916', 'Cut-Paper Illustration'], ['character', 'Character Design']],
+  ] },
+  'branding-services': { hero: ['riwaq', 'aurelia'], rows: [
+    [['riwaq', 'Rebranding'], ['aurelia', 'Brand Design'], ['porta', 'Brand in Use']],
+    [['riwaq-social', 'Brand Consistency'], ['aurelia-film', 'Brand Film'], ['jias', 'Brand Development']],
+  ] },
+  'concept-creation': { hero: ['fikra', 'rahhal-film'], rows: [
+    [['nona', 'Story Concept']],
+    [['fikra', 'Ad Concept'], ['rahhal-film', 'Cinematic Concept'], ['villa', 'Kinetic Type Concept']],
+  ] },
+  'campaign-strategy': { hero: ['riwaq-social', 'porta-film'], rows: [
+    [['riwaq-social', 'Campaign Concepts'], ['porta-film', 'Client Campaign'], ['fikra', 'Strategic Storytelling']],
+    [['jias', 'Product Launch'], ['selfie', 'Ad Testing with UGC'], ['dataviz', 'Campaign Reporting']],
+  ] },
+  'ai-powered-creative': { hero: ['selfie', 'talkinghead'], rows: [
+    [['selfie', 'AI UGC'], ['talkinghead', 'AI Presenter'], ['niroufo', 'AI Product Demo']],
+    [['rahhal-film', 'AI Cinematic Film'], ['interior', 'AI Interior Visuals'], ['seiko', 'AI Product Film']],
+    [['card3d', '3D Product Motion']],
+  ] },
+}
+
+for (const cat of SERVICE_CATEGORIES) {
+  const c = OUR_WORK[cat.slug]
+  if (c) cat.heroWork = c.hero.map(id => work(id, CREDIT[id]))
+  for (const item of cat.items) {
+    const w = OUR_WORK[item.slug]
+    if (!w) continue
+    item.heroWork = w.hero.map(id => work(id, CREDIT[id]))
+    const items = w.rows.flatMap(row => row.map(([id, label]) => work(id, label, row.length === 1 ? '16/9' : '9/14')))
+    item.mediaItems = items
+    item.gridRows = w.rows.map(row => ({ count: row.length, cardAspectRatio: row.length === 1 ? '16/9' : '9/14', columns: `repeat(${row.length}, 1fr)` }))
+    item.gridMaxWidth = '1100px'
+    item.videos = items.filter(m => m.type === 'video').map(({ src, label }) => ({ src, label }))
+    item.images = items.filter(m => m.type === 'image').map(({ src, label }) => ({ src, label }))
+  }
+}
 
 export const ALL_SERVICES: ServiceItem[] = SERVICE_CATEGORIES.flatMap(c => c.items)
 

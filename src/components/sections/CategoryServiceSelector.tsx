@@ -49,7 +49,8 @@ export function CategoryServiceSelector({ items, accent }: { items: ServiceItem[
         const isActive = activeIndex === index
         const isCollapsedRow = isMobile && !isActive
         const isRevealed = revealed.includes(index)
-        const image = item.mobileHeroImage ?? item.heroImage ?? item.images?.[0]?.src
+        const work = item.heroWork?.[0]
+        const image = (work && (work.poster ?? work.src)) ?? item.mobileHeroImage ?? item.heroImage ?? item.images?.[0]?.src
 
         return (
           <div

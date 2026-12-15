@@ -1330,3 +1330,59 @@ a.footer-col-title:hover { color: var(--color-accent); }
   .footer-copy, .footer-legal-link { font-size: 1rem; }
   .footer-legal { gap: 8px 24px; }
 }
+
+/* ─────────────────────────────────────────
+   OUR WORK in service and category heroes + credit pills
+───────────────────────────────────────── */
+.hw {
+  position: absolute;
+  z-index: 1;
+  right: clamp(24px, 5vw, 80px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.hw-card {
+  position: relative;
+  margin: 0;
+  height: min(64dvh, 600px);
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #12211D;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+}
+.hw-card-1 { margin-top: clamp(40px, 9dvh, 96px); }
+.hw-card video, .hw-card img, .hw-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 1180px) {
+  .hw-card-1 { display: none; }
+}
+.work-credit {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(10, 33, 31, 0.72);
+  color: #F2F4E7;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.25;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.work-credit b { font-weight: 600; }

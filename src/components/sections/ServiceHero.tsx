@@ -4,12 +4,14 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '@/lib/gsap'
+import { HeroWork } from '@/components/sections/HeroWork'
 import type { ServiceItem } from '@/lib/services-data'
 import { renderInlineHeading } from '@/lib/inline-heading'
 
 export function ServiceHero({ service }: { service: ServiceItem }) {
   const sectionRef = useRef<HTMLElement>(null)
-  const hasImage   = !!service.heroImage
+  const heroWork   = service.heroWork ?? []
+  const hasImage   = !heroWork.length && !!service.heroImage
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -50,11 +52,13 @@ export function ServiceHero({ service }: { service: ServiceItem }) {
         flexDirection: 'column',
         justifyContent: isMobile ? 'flex-end' : 'center',
         padding: isMobile ? 0 : `0 clamp(24px, 5vw, 80px)`,
-        backgroundColor: service.bg,
+        backgroundColor: heroWork.length ? '#0A211F' : service.bg,
         position: 'relative',
         overflow: 'hidden',
       }}
     >
+      {heroWork.length > 0 && <HeroWork items={heroWork} isMobile={isMobile} />}
+
       {hasImage && (
         <div style={{ position: 'absolute', inset: 0 }}>
           <img
