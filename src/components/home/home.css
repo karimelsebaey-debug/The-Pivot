@@ -21,7 +21,7 @@ html:has(.pv){scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 .pv .label{font:500 14px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase}
 @media(min-width:1024px){.pv .label{font-size:15px}}
 .pv h1,.pv h2,.pv h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02}
-.pv h1,.pv h2{font-weight:500;letter-spacing:-.045em}
+.pv h1,.pv h2{font-weight:400;letter-spacing:-.035em}
 .pv h1,.pv h2,.pv h3,.pv h4{text-wrap:balance}
 .pv p,.pv li{text-wrap:pretty}
 .pv h2{font-size:clamp(36px,5.2vw,76px)}
@@ -62,7 +62,7 @@ html:has(.pv){scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 .pv .burger{display:block}}
 .pv .hero{position:relative;min-height:100dvh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,56px);padding-left:var(--gut);overflow:hidden}
 .pv .hero-copy{align-self:center;padding:120px 0 72px;max-width:620px;position:relative;z-index:2}
-.pv .hero h1{font-size:clamp(44px,5.6vw,92px);letter-spacing:-.045em;line-height:.98;margin:0 0 28px}
+.pv .hero h1{font-size:clamp(44px,5.6vw,92px);letter-spacing:-.035em;line-height:.98;margin:0 0 28px}
 .pv .hero .lede{color:var(--mist)}
 .pv .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:36px}
 .pv .hero-who{margin-top:48px;color:var(--beige)}

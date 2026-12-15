@@ -22,7 +22,7 @@ const drop = (html: string, from: string, to: string) => {
 const PAGE_MARKUP = drop(drop(drop(HOME_MARKUP, '<header class="nav"', '</header>'), '<nav class="sheet"', '</nav>'), '<footer class="site">', '</footer>')
 const WORK_MARKUP =
   '<main id="main">' +
-  cut('<section id="work"', '</section>').replace('<h2 id="work-h">Selected work</h2>', '<h1 id="work-h">Selected work</h1>') +
+  cut('<section id="work"', '</section>').replace('<h2 id="work-h"><em>Selected</em> work</h2>', '<h1 id="work-h"><em>Selected</em> work</h1>') +
   cut('<section class="sec on-paper" id="clients"', '</section>') +
   '</main>' +
   cut('<dialog id="viewer"', '</dialog>')

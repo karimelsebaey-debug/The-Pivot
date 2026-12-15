@@ -105,6 +105,21 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
+/* ── Headline type (site-wide, after Superside) ──────────────
+   Every h1, h2 and h3 is set in Inter Tight, regular weight. The one phrase that matters in a heading goes in
+   <em> (or *stars* through renderInlineHeading) and is set in Instrument Serif italic: same size, same colour.
+   Body copy, labels and buttons stay in Inter Tight. Instrument Serif roman is kept for quotes, project names
+   and big numbers. */
+h1, h2, h3 { font-family: var(--font-body) !important; }
+h1, h2 { font-weight: 400 !important; }
+h1 :is(em, i), h2 :is(em, i), h3 :is(em, i) {
+  font-family: var(--font-display) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+}
+
 /* ── Scrollbar ────────────────────────────
    Touch and fallback: the browser's own bar, in brand colours that show on dark and light pages.
    Mouse: ScrollRail draws its own gold bar (html.has-rail hides the browser's). */

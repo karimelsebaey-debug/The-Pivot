@@ -332,7 +332,12 @@ export function initHome(root: HTMLElement, mode: HomeMode): () => void {
       if (!ok) return
       /* hero: the headline rises word by word, the reels slide up; scrolling away splits them apart */
       const h1 = $('#h1')
-      if (h1 && !h1.querySelector('.w')) h1.innerHTML = (h1.textContent ?? '').trim().split(' ').map((w) => `<span class="w"><span>${esc(w)}</span></span>`).join(' ')
+      /* split into words for the rise; words inside <em> keep their serif italic */
+      if (h1 && !h1.querySelector('.w'))
+        h1.innerHTML = [...h1.childNodes]
+          .flatMap((n) => (n.textContent ?? '').split(/\s+/).filter(Boolean).map((w) => (n.nodeName === 'EM' ? `<em>${esc(w)}</em>` : esc(w))))
+          .map((w) => `<span class="w"><span>${w}</span></span>`)
+          .join(' ')
       const cols = $$('#loops .col')
       if (h1) gsap.timeline({ defaults: { ease: 'expo.out' } })
         .from(root.querySelectorAll('#h1 .w>span'), { yPercent: 110, duration: 1.1, stagger: 0.07 }, 0.15)

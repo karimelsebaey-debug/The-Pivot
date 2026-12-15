@@ -56,7 +56,8 @@ decoration; the only gradients are scrims under text on video.
 
 | Role | Face | Spec |
 |---|---|---|
-| Headlines, UI, body | Inter Tight | 600 for H1–H3, tracking −0.035 to −0.045em, line-height 0.98–1.05; body 400, 17px, 1.55 |
+| Headlines, UI, body | Inter Tight | H1 and H2 400 (regular), H3 600, tracking −0.035em, line-height 0.98–1.05; body 400, 17px, 1.55 |
+| The phrase that matters (site-wide, Kimo 2026-12-15, after Superside) | Instrument Serif italic | In every H1–H3, the one key phrase (2–4 words) goes in `<em>` and is set in Instrument Serif italic at 1.08em, same colour, nothing else changes. One phrase per heading, never a single decorative word. Enforced in globals.css for all pages. Home: We make *ads, motion graphics* and websites / One team for *the whole campaign.* / *Selected* work / In our *clients’ words* / From idea to delivery *in four steps* / *Clear prices* before we start / Tell us *what you’re making.* |
 | Voices and work | Instrument Serif | Project names in scenes, tile titles. Arabic testimonials and comments use IBM Plex Sans Arabic 500 (their original language), with an English translation under each. Prices are grotesk (Superside style), never serif |
 | Labels | Inter Tight 500 | 14px mobile / 15px desktop, uppercase, 0.15em, solid colour, no dots, no pills, 16–32px gap to what follows |
 
