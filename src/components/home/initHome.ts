@@ -1,5 +1,5 @@
 import { gsap, ScrollTrigger } from '@/lib/gsap'
-import { M, COLS, H, UGC, SERVICES, DURATIONS, ADS, TIERS, WEB, IDX, TABS, AD_ORDER, WHATSAPP, type TierGroup } from './data'
+import { M, COLS, H, UGC, SERVICES, DURATIONS, ADS, TIERS, WEB, IDX, TABS, AD_ORDER, AD_EX, WHATSAPP, type TierGroup } from './data'
 
 /*
  * Behaviour of the homepage, ported from the approved prototype:
@@ -32,7 +32,11 @@ const adsCards = () =>
     const r = ADS[i]
     const k = r.p.findIndex(Boolean)
     const top = i === AD_ORDER[AD_ORDER.length - 1]
-    return `<div class="pcard${top ? ' top' : ''}"><h4>${esc(r.t)}${r.hot ? '<span class="tag">Most requested</span>' : ''}</h4><p class="for">${esc(r.d)}</p>${fromPrice((r.p[k] as [number, number])[1], `for ${DURATIONS[k]}`)}<div></div><div class="go"><a class="pill" href="#contact" data-pick="Ads">${top ? 'Talk to our team' : 'Request a quote'}</a></div></div>`
+    const ex = AD_EX[i]
+    const media = ex
+      ? `<figure class="pc-media"><video muted loop playsinline preload="none" poster="${MEDIA}${ex[0]}.jpg" data-src="${MEDIA}${ex[0]}.mp4" aria-hidden="true"></video><figcaption>Example: ${esc(ex[1])}</figcaption></figure>`
+      : '<div></div>'
+    return `<div class="pcard has-media${top ? ' top' : ''}">${media}<h4>${esc(r.t)}${r.hot ? '<span class="tag">Most requested</span>' : ''}</h4><p class="for">${esc(r.d)}</p>${fromPrice((r.p[k] as [number, number])[1], `for ${DURATIONS[k]}`)}<div></div><div class="go"><a class="pill" href="#contact" data-pick="Ads">${top ? 'Talk to our team' : 'Request a quote'}</a></div></div>`
   }).join('')}</div>${WIDE}`
 
 const webCards = () =>
@@ -133,6 +137,7 @@ export function initHome(root: HTMLElement, mode: HomeMode): () => void {
     })
     panel.setAttribute('aria-labelledby', 'tab-' + k)
     panel.innerHTML = renderPanel(k)
+    panel.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((v) => watch(v))
   }
   tabs?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button')

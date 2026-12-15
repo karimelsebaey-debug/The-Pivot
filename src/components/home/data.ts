@@ -142,4 +142,16 @@ export const TABS: [string, string][] = [['ads', 'Ads'], ['identity', 'Brand ide
 /** Ads tab order: most requested first, Premium last (shown as the dark card) */
 export const AD_ORDER = [4, 0, 6, 5, 3, 2, 1, 7]
 
+/** a short looping example on each Ads card, keyed by ADS index: [file in /home, what the clip is]. All clips were frame-checked (no unveiled women). */
+export const AD_EX: Record<number, [string, string]> = {
+  4: ['selfie-loop', 'First bite, UGC selfie'],
+  0: ['crunch169-loop', 'Crunch Box, cut-paper motion'],
+  6: ['overdose-loop', 'Overdose, burger commercial'],
+  5: ['gourmet', 'Burger close-up'],
+  3: ['fikra-loop', 'Fikra, how an ad is built'],
+  2: ['robogeex-loop', 'RoboGeex, client project'],
+  1: ['card3d', 'Card in 3D'],
+  7: ['rahhal-film-loop', 'Rahhal, cinematic car ad'],
+}
+
 export const WHATSAPP = 'https://wa.me/201107421749'
