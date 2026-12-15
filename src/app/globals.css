@@ -136,28 +136,26 @@ html.rail-dragging, html.rail-dragging * { user-select: none !important; cursor:
   width: 18px;
   z-index: 9000;
   cursor: pointer;
+  mix-blend-mode: difference; /* on the rail: it is the layer that meets the page */
 }
 .scroll-rail[hidden], .scroll-rail.is-off { display: none; }
+/* Tone on tone: a paper-coloured thumb with difference blending reads as a lighter pine on dark sections and a
+   darker paper on light ones, so it always looks like the background it sits on, only a little lifted. */
 .scroll-rail-thumb {
   position: absolute;
   top: 0;
   right: 4px;
   width: 5px;
   border-radius: 999px;
-  background: #EAB840;
-  box-shadow: 0 0 0 1px rgba(10, 33, 31, 0.35);
-  opacity: 0.45;
+  background: #F2F4E7;
+  opacity: 0.22;
   cursor: grab;
-  transition: width 0.18s ease, right 0.18s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  transition: width 0.18s ease, right 0.18s ease, opacity 0.2s ease;
   will-change: transform;
 }
-.scroll-rail.is-moving .scroll-rail-thumb { opacity: 0.8; }
-.scroll-rail.is-near .scroll-rail-thumb {
-  width: 9px;
-  right: 3px;
-  opacity: 1;
-  box-shadow: 0 0 0 1px rgba(10, 33, 31, 0.4), 0 0 14px rgba(234, 184, 64, 0.55);
-}
+.scroll-rail.is-moving .scroll-rail-thumb { opacity: 0.4; }
+.scroll-rail.is-near .scroll-rail-thumb { width: 9px; right: 3px; opacity: 0.6; }
+.scroll-rail.is-drag .scroll-rail-thumb { opacity: 0.75; }
 .scroll-rail.is-drag .scroll-rail-thumb { cursor: grabbing; }
 @media (prefers-reduced-motion: reduce) { .scroll-rail-thumb { transition: none; } }
 
