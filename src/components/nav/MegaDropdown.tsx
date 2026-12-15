@@ -193,7 +193,7 @@ export function MegaDropdown({ onMouseEnter, onMouseLeave }: Props) {
             <div
               key={col.label}
               style={{
-                padding: '8px 20px 16px',
+                padding: '20px 20px 16px',
                 borderRight: '1px solid var(--color-border)',
               }}
               className="last:border-r-0"
@@ -207,17 +207,20 @@ export function MegaDropdown({ onMouseEnter, onMouseLeave }: Props) {
                   color: col.color,
                   borderColor: 'transparent',
                   fontFamily: 'var(--font-display)',
-                  fontStyle: 'italic',
                   fontWeight: 400,
-                  fontSize: '0.95rem',
-                  padding: '6px 14px',
+                  fontSize: '1.75rem',
+                  lineHeight: 1,
+                  letterSpacing: '-0.01em',
+                  padding: '12px 22px 13px',
+                  borderRadius: 12,
+                  gap: 12,
                   whiteSpace: 'nowrap',
                 }}
               >
                 {col.label}
                 <span className="pill-arrow">
-                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" style={{ flexShrink: 0 }}>
-                    <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg width="14" height="14" viewBox="0 0 12 12" fill="none" style={{ flexShrink: 0 }}>
+                    <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
               </Link>
